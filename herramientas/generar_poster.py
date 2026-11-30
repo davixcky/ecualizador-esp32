@@ -10,8 +10,9 @@ institucional Red Hat Display y acento Auburn #A3161A según
 img/marca/README.md. Los textos se condensan de docs/fase1/ y
 docs/informe-fase2.md, con la terminología del montaje vigente E.5
 (controles rotativos, pantalla ESP32-3248S035 por ESP-NOW, LM324 a 5 V).
-El pie aclara que son renders del modelo, no fotografías; la franja de
-imágenes reales queda como marco reservado hasta tener fotografías.
+La franja de imágenes reales usa las fotografías del prototipo montado
+(docs/fotos/, fotogramas de video del teléfono); los renders del CAD se
+rotulan siempre como renders.
 
 Ejecutar con el Python de FreeCAD (trae pymupdf y Pillow):
   /Applications/FreeCAD.app/Contents/Resources/bin/python herramientas/generar_poster.py
@@ -34,8 +35,12 @@ OUT_PNG = ROOT / "docs" / "poster-e5.png"
 
 IMG_CERRADO = HW3D / "ecualizador-E5-cerrado.png"
 IMG_ABIERTO = HW3D / "ecualizador-E5-abierto.png"
-IMG_DETALLE = HW3D / "ecualizador-E5-detalle-controles.png"
 IMG_TFT = HW3D / "tft-render-vertical.png"
+
+FOTOS = ROOT / "docs" / "fotos"
+FOTO_FRENTE = FOTOS / "prototipo-frente-espectro.jpg"
+FOTO_INTERIOR = FOTOS / "prototipo-interior-tarjetas.jpg"
+FOTO_BANCO = FOTOS / "prototipo-banco-completo.jpg"
 
 # A2 vertical: 420 x 594 mm.
 W = 420 * 72 / 25.4   # 1190.55 pt
@@ -345,57 +350,64 @@ def main():
         kx += cwid + 12
     assert kx - 12 <= W - M, "Las palabras clave exceden el ancho útil"
 
-    # ------------- 6 · renders del CAD + marco de imágenes reales
+    # ------------- 6 · fotografías reales del prototipo + renders del CAD
     bands_ty = kw_y + 46
     band_y0, band_y1 = bands_ty + 12, bands_ty + 12 + 278
-    left_x1 = M + 760
+    left_x1 = M + 700
     right_x0 = left_x1 + 22
-    section_title(p, M, bands_ty, "RENDERS DEL MODELO CAD", left_x1, size=13)
-    section_title(p, right_x0, bands_ty, "IMÁGENES REALES DEL PROTOTIPO",
+    section_title(p, M, bands_ty, "IMÁGENES REALES DEL PROTOTIPO", left_x1,
+                  size=13)
+    section_title(p, right_x0, bands_ty, "RENDERS DEL MODELO CAD",
                   W - M, size=13)
 
-    # franja oscura de renders (tres celdas, con pies)
-    p.draw_rect(fitz.Rect(M, band_y0, left_x1, band_y1), color=None, fill=DARK)
     pad, gut, cap_h = 16, 14, 24
     inner_h = (band_y1 - band_y0) - 2 * pad - cap_h
-    tft_w = inner_h * 480 / 720
-    wide_w = (left_x1 - M - 2 * pad - tft_w - 2 * gut) / 2
-    cells = [
-        (wide_w, IMG_ABIERTO, "Interior: cuatro tarjetas perforadas", 0.5),
-        (wide_w, IMG_DETALLE, "Controles rotativos y pantalla 3,5\"", 0.45),
-        (tft_w, IMG_TFT, "Vista BANDAS", 0.5),
+
+    # franja oscura de fotografías (fotogramas de video del prototipo real)
+    p.draw_rect(fitz.Rect(M, band_y0, left_x1, band_y1), color=None, fill=DARK)
+    banco_w = 140
+    foto_w = (left_x1 - M - 2 * pad - banco_w - 2 * gut) / 2
+    fcells = [
+        (foto_w, FOTO_FRENTE, "Frente encendido · vista ESPECTRO", 0.36),
+        (foto_w, FOTO_INTERIOR, "Interior: tarjetas perforadas y ESP32", 0.12),
+        (banco_w, FOTO_BANCO, "Banco de pruebas", 0.45),
     ]
     x = M + pad
-    for i, (cw_, img, cap, bias) in enumerate(cells):
+    for i, (cw_, img, cap, bias) in enumerate(fcells):
         r = fitz.Rect(x, band_y0 + pad, x + cw_, band_y0 + pad + inner_h)
-        src = crop_to(img, cw_ / inner_h, tmp / ("cell%d.png" % i), bias=bias)
+        src = crop_to(img, cw_ / inner_h, tmp / ("foto%d.png" % i), bias=bias)
         p.insert_image(r, filename=str(src))
         p.draw_rect(r, color=(0.32, 0.35, 0.40), width=0.8)
         text(p, r.x0 + cw_ / 2, r.y1 + 17, label(cap), font="rhm", size=10,
              color=(0.78, 0.80, 0.84), align="c")
         x += cw_ + gut
 
-    # marco reservado para fotografías del montaje (sin render dentro:
-    # un render nunca se rotula como fotografía)
-    ph_r = fitz.Rect(right_x0, band_y0, W - M, band_y1)
-    p.draw_rect(ph_r, color=None, fill=(0.975, 0.972, 0.968))
-    p.draw_rect(fitz.Rect(ph_r.x0 + 10, ph_r.y0 + 10, ph_r.x1 - 10,
-                          ph_r.y1 - 10),
-                color=(0.72, 0.72, 0.72), width=1.1, dashes="[5 5] 0")
-    cyc = (ph_r.y0 + ph_r.y1) / 2
-    text(p, (ph_r.x0 + ph_r.x1) / 2, cyc - 8,
-         label("Fotografías del montaje en curso"), font="rhi", size=12,
-         color=GRAY, align="c")
-    text(p, (ph_r.x0 + ph_r.x1) / 2, cyc + 12, label("por insertar"),
-         font="rhi", size=12, color=GRAY, align="c")
+    # franja compacta de renders (siempre rotulados como renders)
+    p.draw_rect(fitz.Rect(right_x0, band_y0, W - M, band_y1), color=None,
+                fill=DARK)
+    tft_w = inner_h * 480 / 720
+    abierto_w = (W - M - right_x0) - 2 * pad - tft_w - gut
+    rcells = [
+        (abierto_w, IMG_ABIERTO, "Interior (render)", 0.5),
+        (tft_w, IMG_TFT, "Vista BANDAS", 0.5),
+    ]
+    x = right_x0 + pad
+    for i, (cw_, img, cap, bias) in enumerate(rcells):
+        r = fitz.Rect(x, band_y0 + pad, x + cw_, band_y0 + pad + inner_h)
+        src = crop_to(img, cw_ / inner_h, tmp / ("rend%d.png" % i), bias=bias)
+        p.insert_image(r, filename=str(src))
+        p.draw_rect(r, color=(0.32, 0.35, 0.40), width=0.8)
+        text(p, r.x0 + cw_ / 2, r.y1 + 17, label(cap), font="rhm", size=10,
+             color=(0.78, 0.80, 0.84), align="c")
+        x += cw_ + gut
 
     # ---------------------------------------------------- 7 · pie de honestidad
     hon_y = band_y1 + 24
     assert hon_y + 36 < H - 40, "El pie de honestidad invade el pie de página"
     textbox(p, fitz.Rect(M, hon_y, W - M, hon_y + 36),
-            body("Renders del modelo CAD y simulaciones; enlace ESP-NOW "
-                 "propuesto. No sustituyen fotografías ni pruebas "
-                 "eléctricas del prototipo."),
+            body("Fotografías del prototipo en funcionamiento; los renders "
+                 "CAD se rotulan como tales. Valores numéricos "
+                 "provenientes de simulaciones."),
             font="rhi", size=11, color=GRAY, align=1, lh=1.25)
 
     foot_r = fitz.Rect(0, H - 40, W, H)
@@ -434,7 +446,8 @@ def main():
     print(OUT_PNG)
     print("palabras de texto corrido: %d / 250" % nbody)
     print("palabras de rótulos y pies: %d / 120" % nlabel)
-    for a in (IMG_CERRADO, IMG_ABIERTO, IMG_DETALLE, IMG_TFT, MAESTRO, LOGO):
+    for a in (IMG_CERRADO, IMG_ABIERTO, IMG_TFT, FOTO_FRENTE, FOTO_INTERIOR,
+              FOTO_BANCO, MAESTRO, LOGO):
         mt = datetime.datetime.fromtimestamp(os.path.getmtime(a))
         print("  %s  %s" % (mt.strftime("%Y-%m-%d %H:%M"), a.relative_to(ROOT)))
 
