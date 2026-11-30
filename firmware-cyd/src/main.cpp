@@ -167,7 +167,7 @@ static const uint16_t SWATCH_RGB[6][3] = {{255, 122, 51}, {64, 214, 128}, {64, 1
 // Zonas (coordenadas base): fila encendido, corredera de brillo, 3 modos, 6 colores.
 static const int LZ_ON_Y = 56, LZ_ON_H = 30;
 static const int LZ_BR_Y = 100, LZ_BR_H = 34, LZ_BR_X = 20, LZ_BR_W = 200;
-static const int LZ_MD_Y = 150, LZ_MD_H = 26, LZ_MD_PASO = 30;
+static const int LZ_MD_Y = 150, LZ_MD_H = 22, LZ_MD_PASO = 25;  // 4 modos antes de LZ_CO_Y
 static const int LZ_CO_Y = 250, LZ_CO_H = 28;
 
 static void fila_on() {
@@ -204,9 +204,10 @@ static void fila_brillo() {
 }
 
 static void fila_modos() {
-  const char *noms[3] = {"NIVELES (sigue el audio)", "ARCOIRIS", "COLOR FIJO"};
+  const char *noms[4] = {"NIVELES (sigue el audio)", "ARCOIRIS", "COLOR FIJO",
+                        "ESPECTRO (toda la tira)"};
   tft.setTextFont(2);
-  for (int m = 0; m < 3; m++) {
+  for (int m = 0; m < 4; m++) {
     const int y = SY(LZ_MD_Y + m * LZ_MD_PASO);
     const bool sel = luces.modo == m;
     tft.fillRoundRect(SX(20), y, SX(200), SY(LZ_MD_H), 6, sel ? escala(64, 164, 255, .25f) : PANEL);
@@ -271,9 +272,14 @@ static void espnow_rx(const uint8_t *, const uint8_t *datos, int n) {
   espnow_listo = true;
 }
 
+// El ESP32 principal difunde $EQ5L cada vez que las luces cambian desde la pagina web.
+// Sin esto la vista LUCES se quedaria mostrando su propio estado, ya obsoleto.
+static bool luces_remotas = false;
+
 static void recibir() {
   if (espnow_listo) {
     if (enlace_cyd::parsear(espnow_buf, trama)) { t_trama = millis(); transporte = T_ESPNOW; }
+    else if (enlace_cyd::parsear_luces(espnow_buf, luces)) { luces_remotas = true; }
     espnow_listo = false;
   }
   static char linea[enlace_cyd::LINEA_MAX];
@@ -283,6 +289,7 @@ static void recibir() {
     if (c == '\n' || c == '\r') {
       linea[n] = '\0';
       if (n > 0 && enlace_cyd::parsear(linea, trama)) { t_trama = millis(); transporte = T_UART; }
+      else if (n > 0 && enlace_cyd::parsear_luces(linea, luces)) { luces_remotas = true; }
       n = 0;
     } else if (n < (int)sizeof linea - 1) {
       linea[n++] = c;
@@ -381,9 +388,9 @@ static void tactil() {
     luces.encendido = !luces.encendido;
     fila_on();
     cambio = true;
-  } else if (flanco && y >= SY(LZ_MD_Y) && y <= SY(LZ_MD_Y + 2 * LZ_MD_PASO + LZ_MD_H)) {
+  } else if (flanco && y >= SY(LZ_MD_Y) && y <= SY(LZ_MD_Y + 3 * LZ_MD_PASO + LZ_MD_H)) {
     const int m = (y - SY(LZ_MD_Y)) / SY(LZ_MD_PASO);
-    if (m >= 0 && m <= 2 && m != luces.modo) { luces.modo = (uint8_t)m; fila_modos(); cambio = true; }
+    if (m >= 0 && m <= 3 && m != luces.modo) { luces.modo = (uint8_t)m; fila_modos(); cambio = true; }
   } else if (flanco && y >= SY(LZ_CO_Y) && y <= SY(LZ_CO_Y + LZ_CO_H)) {
     const int c = (x - SX(20)) / SX(34);
     if (c >= 0 && c <= 5) {
@@ -492,6 +499,10 @@ void setup() {
 
 void loop() {
   recibir();
+  if (luces_remotas) {            // mando llegado desde la web: refrescar lo que se ve
+    luces_remotas = false;
+    if (vista == V_LUCES) abrir_vista();
+  }
   tactil();
   boton();
   const bool vivo = t_trama != 0 && millis() - t_trama <= 2000;

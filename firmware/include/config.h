@@ -59,7 +59,13 @@
 #define TFT_MISO -1
 #define TFT_SPI_HZ 40000000
 #endif  // PLACA_E5CYD
-#if defined(PLACA_E3) || defined(PLACA_E4) || defined(PLACA_E5CYD)
+// E.5: la tira quedó soldada a GPIO15 en el montaje perforado (2026-11-30) y se decidió
+// conservar ese pin en vez de mover el cable; GPIO5 queda libre en esta variante. GPIO15 es
+// strapping (MTDO) con pull-up interno: con R32 puesta arranca en bajo y la ROM suprime su
+// registro de arranque por U0TXD, lo cual es inofensivo. Ver firmware/PINES-DEVKIT-V1.md.
+#if defined(PLACA_E5CYD)
+#define PIN_NEOPIXEL 15
+#elif defined(PLACA_E3) || defined(PLACA_E4)
 #define PIN_NEOPIXEL 5
 #elif defined(PLACA_E2)
 #define PIN_NEOPIXEL 21

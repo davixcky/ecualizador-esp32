@@ -7574,8 +7574,8 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 50.8)
-			(xy 335.28 50.8)
+			(xy 332.74 43.18)
+			(xy 335.28 43.18)
 		)
 		(stroke
 			(width 0)
@@ -7585,8 +7585,8 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 53.34)
-			(xy 335.28 53.34)
+			(xy 332.74 50.8)
+			(xy 335.28 50.8)
 		)
 		(stroke
 			(width 0)
@@ -7596,8 +7596,8 @@
 	)
 	(wire
 		(pts
-			(xy 332.74 55.88)
-			(xy 335.28 55.88)
+			(xy 332.74 53.34)
+			(xy 335.28 53.34)
 		)
 		(stroke
 			(width 0)
@@ -17684,17 +17684,23 @@
 			)
 		)
 	)
-	(no_connect
-		(at 332.74 43.18)
-		(uuid "e7dacf7a-1148-55ac-8fbc-0328feffebab")
+	(label "LED_DATA"
+		(at 335.28 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1868e71e-bef2-5098-9c95-a6a04e04a5dc")
 	)
 	(no_connect
 		(at 332.74 45.72)
-		(uuid "326d7d83-f57b-5292-a60f-a40f747aa32b")
+		(uuid "e7dacf7a-1148-55ac-8fbc-0328feffebab")
 	)
 	(no_connect
 		(at 332.74 48.26)
-		(uuid "19ca1f72-721a-56f6-88c7-ac98e6881474")
+		(uuid "326d7d83-f57b-5292-a60f-a40f747aa32b")
 	)
 	(label "CYD_RX"
 		(at 335.28 50.8 0)
@@ -17704,7 +17710,7 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "1868e71e-bef2-5098-9c95-a6a04e04a5dc")
+		(uuid "ca054021-a18f-5eaf-bae2-dccca98d023e")
 	)
 	(label "CYD_TX"
 		(at 335.28 53.34 0)
@@ -17714,17 +17720,11 @@
 			)
 			(justify left bottom)
 		)
-		(uuid "ca054021-a18f-5eaf-bae2-dccca98d023e")
-	)
-	(label "LED_DATA"
-		(at 335.28 55.88 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
 		(uuid "cc23f491-0cd2-5b1b-b651-221fb9875684")
+	)
+	(no_connect
+		(at 332.74 55.88)
+		(uuid "19ca1f72-721a-56f6-88c7-ac98e6881474")
 	)
 	(no_connect
 		(at 332.74 58.42)

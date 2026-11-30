@@ -16,7 +16,7 @@ import subprocess
 RAIZ = Path(__file__).resolve().parents[1]
 DESTINO = RAIZ / "hardware/E5-perforadas/medidas-vref-T1.svg"
 
-W, H = 1240, 2280
+W, H = 1240, 3420
 
 TINTA = "#16191d"          # cables y cuerpos
 SUAVE = "#5b6472"          # referencias y valores de componente
@@ -255,12 +255,193 @@ txt(50, 508, "C1 y C8 son electrolíticos: la pata + va al nodo (+3.3VA y "
              "cae menos de 2 mV.", 13, SUAVE)
 add('</g>')
 
+# ================================================================ mapa de CC
+# Las tres etapas de la T1 y su polarizacion. Nets y valores de circuito.py.
+PM_Y, PM_H = 612, 1100
+panel(25, PM_Y, 1190, PM_H,
+      "MAPA DE CONTINUA DE LA T1 · EN REPOSO, TODO NODO DE SEÑAL = 1,65 V")
+
+add(f'<g transform="translate(25,{PM_Y})">')
+
+
+def ao_tri(x, y, hh, nombre, n_mas, n_menos, n_out):
+    """Triangulo de amplificador; devuelve los puntos (+, -, salida)."""
+    add(f'<path d="M{x} {y - hh} L{x} {y + hh} L{x + 82} {y} Z" fill="#fff" '
+        f'stroke="{TINTA}" stroke-width="2.2"/>')
+    mas, menos, out = (x, y - hh // 2), (x, y + hh // 2), (x + 82, y)
+    txt(x + 14, mas[1] + 6, "+", 16, TINTA, "start", "bold")
+    txt(x + 14, menos[1] + 7, "–", 18, TINTA, "start", "bold")
+    txt(x + 30, y + 22, nombre, 13, TINTA, "start", "bold")
+    txt(x - 8, mas[1] - 6, n_mas, 12, SUAVE, "end")
+    txt(x - 8, menos[1] + 16, n_menos, 12, SUAVE, "end")
+    txt(x + 88, y - 8, n_out, 12, SUAVE, "start")
+    return mas, menos, out
+
+
+def cap_serie(x, y, ref, val, critico=False):
+    """Condensador en serie sobre una linea horizontal de señal."""
+    for xx in (x, x + 16):
+        add(f'<path d="M{xx} {y - 17} L{xx} {y + 17}" stroke="{TINTA}" '
+            f'stroke-width="2.6"/>')
+    txt(x + 8, y - 26, ref, 13, TINTA, "middle", "bold")
+    txt(x + 8, y + 40, val, 11.5, FALLA if critico else SUAVE, "middle",
+        "bold" if critico else "normal")
+    return (x, y), (x + 16, y)
+
+
+def vref_abajo(x, y, largo=30):
+    """Bajada a la red VREF con su etiqueta."""
+    cable((x, y), (x, y + largo))
+    add(f'<path d="M{x - 18} {y + largo} L{x + 18} {y + largo}" '
+        f'stroke="{DC_BORDE}" stroke-width="3"/>')
+    txt(x, y + largo + 16, "VREF", 11.5, DC_TXT, "middle", "bold")
+
+
+# ---------------------------------------------- etapa 1: entrada y preamp
+txt(40, 74, "1 · ENTRADA Y PREAMPLIFICADOR (U1B)", 13, TINTA, weight="bold")
+LY = 130
+txt(40, LY + 5, "RV1 · NIVEL", 12, SUAVE)
+cable((122, LY), (168, LY))
+a, b = cap_serie(168, LY, "C9", "1 µF PELÍCULA", critico=True)
+cable(b, (258, LY))
+nodo(258, LY)
+txt(258, LY - 30, "PRE_IN · pin 5", 12, DC_TXT, "middle", "bold")
+cable((258, LY), (258, LY + 28))
+resistencia_v(258, LY + 28, 26, 54, "R6", "100 k")
+vref_abajo(258, LY + 82)
+mas, menos, out = ao_tri(330, LY, 42, "U1B", "5", "6", "7")
+cable((258, LY), (310, LY), (310, mas[1]), mas)
+cable(out, (560, LY))
+nodo(452, LY)
+txt(568, LY + 5, "PRE  ·  pin 7", 12.5, DC_TXT, "start", "bold")
+# realimentacion R7 y la pata de ganancia R8 + C10
+cable((452, LY), (452, LY + 95))
+cable((452, LY + 95), (420, LY + 95))
+resistencia_h(358, LY + 95, 62, 24, "R7", "22 k")
+cable((358, LY + 95), (310, LY + 95), (310, menos[1]), menos)
+nodo(310, LY + 95)
+cable((310, LY + 95), (310, LY + 125))
+resistencia_v(310, LY + 125, 26, 54, "R8", "10 k")
+cable((310, LY + 179), (310, LY + 199))
+a, b = cap_no_polar(310, LY + 215, "C10", "10 µF BIPOLAR")
+cable((310, LY + 199), (310, a))
+vref_abajo(310, b + 14, 24)
+txt(40, 436, "C10 bloquea la continua: en reposo no circula corriente por "
+             "R8 ni por R7, así que pin 5 = pin 6 = pin 7. La ganancia de "
+             "3,2 solo existe en alterna.", 12.5, SUAVE)
+txt(40, 458, "Si C10 lleva franja de polaridad, es el componente "
+             "equivocado: el BOM pide bipolar porque en reposo tiene 0 V "
+             "entre sus patas.", 12.5, FALLA, weight="bold")
+
+# ---------------------------------------------- etapa 2: graves
+txt(40, 500, "2 · PASA BAJAS DE GRAVES (U1C) · ENTRA POR RESISTENCIAS, "
+             "ASÍ QUE COPIA LA CONTINUA DE PRE", 13, TINTA, weight="bold")
+GY = 562
+txt(40, GY + 5, "PRE", 12.5, DC_TXT, weight="bold")
+cable((82, GY), (120, GY))
+resistencia_h(120, GY, 62, 24, "R9", "10 k")
+cable((182, GY), (230, GY))
+nodo(230, GY)
+txt(216, GY - 12, "LB1", 12, SUAVE, "end")
+resistencia_h(230, GY, 62, 24, "R10", "10 k")
+cable((292, GY), (340, GY))
+nodo(340, GY)
+txt(348, GY - 14, "LB2 · pin 10", 12, DC_TXT, "start", "bold")
+cable((340, GY), (340, GY + 26))
+a, b = cap_no_polar(340, GY + 42, "C12", "47 nF")
+cable((340, GY + 26), (340, a))
+vref_abajo(340, b + 14, 22)
+mas, menos, out = ao_tri(440, GY, 38, "U1C", "10", "9", "8")
+cable((340, GY), (420, GY), (420, mas[1]), mas)
+cable(out, (600, GY))
+nodo(560, GY)
+cable((560, GY), (560, GY + 72), (420, GY + 72), (420, menos[1]), menos)
+txt(608, GY + 5, "GRAVES · pin 8", 12.5, DC_TXT, "start", "bold")
+txt(762, GY - 34, "R9 y R10 dejan pasar la continua: el pin 8", 12.5, SUAVE)
+txt(762, GY - 14, "copia el pin 7.", 12.5, SUAVE)
+txt(762, GY + 10, "Si no coinciden, el montaje está mal.", 12.5, FALLA,
+    weight="bold")
+txt(762, GY + 34, "C11 (100 nF, de LB1 a GRAVES) solo actúa", 12.5, SUAVE)
+txt(762, GY + 54, "en alterna; por eso no se dibuja.", 12.5, SUAVE)
+
+# ---------------------------------------------- etapa 3: medios pasa altas
+txt(40, 700, "3 · PASA ALTAS DE MEDIOS (U1D) · ENTRA POR CONDENSADORES, "
+             "ASÍ QUE SU CONTINUA LA FIJA R12", 13, TINTA, weight="bold")
+MY = 762
+txt(40, MY + 5, "PRE", 12.5, DC_TXT, weight="bold")
+cable((82, MY), (120, MY))
+a, b = cap_serie(120, MY, "C13", "10 nF", critico=False)
+cable(b, (230, MY))
+nodo(230, MY)
+txt(216, MY - 12, "MH1", 12, SUAVE, "end")
+a, b = cap_serie(230, MY, "C14", "10 nF", critico=False)
+cable(b, (340, MY))
+nodo(340, MY)
+txt(348, MY - 14, "MH2 · pin 13", 12, DC_TXT, "start", "bold")
+cable((340, MY), (340, MY + 26))
+resistencia_v(340, MY + 26, 26, 50, "R12", "56 k")
+vref_abajo(340, MY + 76, 22)
+mas, menos, out = ao_tri(440, MY, 38, "U1D", "13", "12", "14")
+cable((340, MY), (420, MY), (420, mas[1]), mas)
+cable(out, (600, MY))
+nodo(560, MY)
+cable((560, MY), (560, MY + 72), (420, MY + 72), (420, menos[1]), menos)
+txt(608, MY + 5, "MED_HP · pin 14", 12.5, DC_TXT, "start", "bold")
+txt(762, MY - 34, "C13 y C14 bloquean la continua: el pin 13", 12.5, SUAVE)
+txt(762, MY - 14, "NO copia al pin 7.", 12.5, SUAVE)
+txt(762, MY + 10, "Su único apoyo en continua es R12. Si R12", 12.5, SUAVE)
+txt(762, MY + 30, "se abre, el pin 13 flota y el pin 14 miente.", 12.5, SUAVE)
+txt(762, MY + 54, "Era la avería que encontraste.", 12.5, FALLA,
+    weight="bold")
+
+# ---------------------------------------------- la red VREF, punto a punto
+add(f'<rect x="820" y="92" width="340" height="268" rx="5" fill="#fbfdff" '
+    f'stroke="{DC_BORDE}" stroke-width="1.5"/>')
+txt(846, 116, "RED VREF · LOS 7 PUNTOS", 12.5, DC_TXT, weight="bold")
+txt(846, 134, "Todos son el MISMO nodo: 1,65 V", 11.5, SUAVE)
+cable((876, 150), (876, 340), grosor=3)
+PUNTOS = ["pin 1 del zócalo (salida U1A)", "pin 2 del zócalo",
+          "pata de R6 que no va al pin 5",
+          "pata de R12 que no va al pin 13",
+          "pata de C10 que no va a R8",
+          "pata de C12 que no va al pin 10", "JBUS pin 4"]
+for i, p in enumerate(PUNTOS):
+    yy = 162 + i * 26
+    cable((876, yy), (898, yy))
+    nodo(876, yy, 3.6)
+    txt(906, yy + 4, p, 11.5, TINTA)
+txt(846, 352, "Recórrelos: donde salte el valor, ahí está el corte.", 11.5,
+    FALLA, weight="bold")
+
+# ---------------------------------------------- condensadores: tipo exigido
+add(f'<rect x="40" y="900" width="1120" height="172" rx="5" fill="#fff" '
+    f'stroke="{MARCO}" stroke-width="1.5"/>')
+txt(58, 926, "CONDENSADORES DE LA T1 · TIPO EXIGIDO POR EL BOM", 12.5, TINTA,
+    weight="bold")
+txt(58, 946, "Solo C1 y C8 pueden llevar franja de polaridad. Una franja en "
+             "cualquiera de los otros significa componente equivocado.", 11.5,
+    SUAVE)
+CAPS = [("C1", "100 µF electrolítico", False), ("C2", "100 nF cerámico", False),
+        ("C4", "100 nF cerámico", False), ("C8", "10 µF electrolítico", False),
+        ("C9", "1 µF PELÍCULA", True), ("C10", "10 µF BIPOLAR", True),
+        ("C11", "100 nF película", True), ("C12", "47 nF película", True),
+        ("C13", "10 nF película", True), ("C14", "10 nF película", True)]
+for i, (ref, tipo, ojo) in enumerate(CAPS):
+    cx, yy = 58 + (i // 5) * 560, 972 + (i % 5) * 20
+    txt(cx, yy, ref, 12, TINTA, "start", "bold")
+    txt(cx + 46, yy, tipo, 12, FALLA if ojo else SUAVE, "start",
+        "bold" if ojo else "normal")
+    if ojo:
+        txt(cx + 240, yy, "sin franja", 11, FALLA, "start")
+add('</g>')
+
 # ================================================================ patillaje
 # Nets tomadas de circuito.py: AO(unidad, +, -, salida).
-PB_Y, PB_H = 612, 390
+PB_Y, PB_H = 1728, 390
 panel(25, PB_Y, 1190, PB_H,
       "U1 · LM324N · QUÉ ES CADA PIN Y QUÉ DEBE MEDIR EN REPOSO (SIN SEÑAL)")
 
+add(f'<g transform="translate(0,{PB_Y - 612})">')
 CUERPO_X1, CUERPO_X2 = 520, 720
 CUERPO_Y1, CUERPO_Y2 = 676, 928
 FILA_Y = [690 + i * 38 for i in range(7)]
@@ -315,6 +496,7 @@ txt(50, 986, "PIN 7 Y PIN 8 ESTÁN UNIDOS EN CONTINUA por R9 + R10 (10 k + "
              "10 k): en reposo tienen que leer lo mismo salvo unos pocos mV de "
              "diferencia (corriente de polarización). Si no, el montaje no es el del esquema.", 13.5,
     FALLA, weight="bold")
+add('</g>')
 
 # ================================================================ tablas
 FILAS_OHM = [
@@ -341,7 +523,7 @@ FILAS_OHM = [
      ["Una fuga aquí baja el pin 5 por debajo de VREF"]),
 ]
 
-TA_Y = 1020
+TA_Y = 2134
 h_a = tabla(25, TA_Y, 1190,
             "MEDIDAS EN OHMIOS · FUENTE APAGADA Y PINZAS DESCONECTADAS, U1 "
             "FUERA DEL ZÓCALO",

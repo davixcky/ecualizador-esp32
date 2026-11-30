@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="2280" viewBox="0 0 1240 2280">
-<rect width="1240" height="2280" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="3420" viewBox="0 0 1240 3420">
+<rect width="1240" height="3420" fill="#ffffff"/>
 <rect width="1240" height="92" fill="#eef2f7"/>
 <path d="M0 92 L1240 92" stroke="#c6ccd4" stroke-width="2"/>
 <text x="30" y="38" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#16191d" text-anchor="start" font-weight="bold">T1 · VREF = 1,65 V — QUÉ DEBE LEER EL MULTÍMETRO</text>
@@ -103,10 +103,204 @@
 <text x="50" y="486" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Seguidor de tensión: la salida copia VDIV, así que con U1 en el zócalo pin 3 = pin 2 = pin 1 = 1,65 V.</text>
 <text x="50" y="508" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">C1 y C8 son electrolíticos: la pata + va al nodo (+3.3VA y VDIV) y la – a GND. El divisor consume 165 µA, así que R1 cae menos de 2 mV.</text>
 </g>
-<rect x="25" y="612" width="1190" height="390" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
+<rect x="25" y="612" width="1190" height="1100" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
 <rect x="26" y="613" width="1188" height="33" rx="5" fill="#eef2f7"/>
 <path d="M25 646 L1215 646" stroke="#c6ccd4" stroke-width="1.5"/>
-<text x="41" y="635" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">U1 · LM324N · QUÉ ES CADA PIN Y QUÉ DEBE MEDIR EN REPOSO (SIN SEÑAL)</text>
+<text x="41" y="635" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">MAPA DE CONTINUA DE LA T1 · EN REPOSO, TODO NODO DE SEÑAL = 1,65 V</text>
+<g transform="translate(25,612)">
+<text x="40" y="74" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">1 · ENTRADA Y PREAMPLIFICADOR (U1B)</text>
+<text x="40" y="135" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">RV1 · NIVEL</text>
+<path d="M122 130 L168 130" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M168 113 L168 147" stroke="#16191d" stroke-width="2.6"/>
+<path d="M184 113 L184 147" stroke="#16191d" stroke-width="2.6"/>
+<text x="176" y="104" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="middle" font-weight="bold">C9</text>
+<text x="176" y="170" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#b4232a" text-anchor="middle" font-weight="bold">1 µF PELÍCULA</text>
+<path d="M184 130 L258 130" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="258" cy="130" r="4.5" fill="#16191d"/>
+<text x="258" y="100" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0b3d91" text-anchor="middle" font-weight="bold">PRE_IN · pin 5</text>
+<path d="M258 130 L258 158" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<rect x="245.0" y="158" width="26" height="54" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="283.0" y="182" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">R6</text>
+<text x="283.0" y="201" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">100 k</text>
+<path d="M258 212 L258 242" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M240 242 L276 242" stroke="#1f6feb" stroke-width="3"/>
+<text x="258" y="258" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0b3d91" text-anchor="middle" font-weight="bold">VREF</text>
+<path d="M330 88 L330 172 L412 130 Z" fill="#fff" stroke="#16191d" stroke-width="2.2"/>
+<text x="344" y="115" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16191d" text-anchor="start" font-weight="bold">+</text>
+<text x="344" y="158" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#16191d" text-anchor="start" font-weight="bold">–</text>
+<text x="360" y="152" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">U1B</text>
+<text x="322" y="103" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">5</text>
+<text x="322" y="167" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">6</text>
+<text x="418" y="122" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">7</text>
+<path d="M258 130 L310 130 L310 109 L330 109" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M412 130 L560 130" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="452" cy="130" r="4.5" fill="#16191d"/>
+<text x="568" y="135" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">PRE  ·  pin 7</text>
+<path d="M452 130 L452 225" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M452 225 L420 225" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<rect x="358" y="213.0" width="62" height="24" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="389.0" y="203.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="middle" font-weight="bold">R7</text>
+<text x="389.0" y="259.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="normal">22 k</text>
+<path d="M358 225 L310 225 L310 151 L330 151" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="310" cy="225" r="4.5" fill="#16191d"/>
+<path d="M310 225 L310 255" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<rect x="297.0" y="255" width="26" height="54" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="335.0" y="279" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">R8</text>
+<text x="335.0" y="298" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">10 k</text>
+<path d="M310 309 L310 329" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M287 337 L333 337" stroke="#16191d" stroke-width="2.6"/>
+<path d="M287 353 L333 353" stroke="#16191d" stroke-width="2.6"/>
+<text x="342" y="343" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">C10</text>
+<text x="342" y="362" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">10 µF BIPOLAR</text>
+<path d="M310 329 L310 337" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M310 367 L310 391" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M292 391 L328 391" stroke="#1f6feb" stroke-width="3"/>
+<text x="310" y="407" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0b3d91" text-anchor="middle" font-weight="bold">VREF</text>
+<text x="40" y="436" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">C10 bloquea la continua: en reposo no circula corriente por R8 ni por R7, así que pin 5 = pin 6 = pin 7. La ganancia de 3,2 solo existe en alterna.</text>
+<text x="40" y="458" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="bold">Si C10 lleva franja de polaridad, es el componente equivocado: el BOM pide bipolar porque en reposo tiene 0 V entre sus patas.</text>
+<text x="40" y="500" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">2 · PASA BAJAS DE GRAVES (U1C) · ENTRA POR RESISTENCIAS, ASÍ QUE COPIA LA CONTINUA DE PRE</text>
+<text x="40" y="567" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">PRE</text>
+<path d="M82 562 L120 562" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<rect x="120" y="550.0" width="62" height="24" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="151.0" y="540.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="middle" font-weight="bold">R9</text>
+<text x="151.0" y="596.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="normal">10 k</text>
+<path d="M182 562 L230 562" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="230" cy="562" r="4.5" fill="#16191d"/>
+<text x="216" y="550" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">LB1</text>
+<rect x="230" y="550.0" width="62" height="24" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="261.0" y="540.0" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="middle" font-weight="bold">R10</text>
+<text x="261.0" y="596.0" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="middle" font-weight="normal">10 k</text>
+<path d="M292 562 L340 562" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="340" cy="562" r="4.5" fill="#16191d"/>
+<text x="348" y="548" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0b3d91" text-anchor="start" font-weight="bold">LB2 · pin 10</text>
+<path d="M340 562 L340 588" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M317 596 L363 596" stroke="#16191d" stroke-width="2.6"/>
+<path d="M317 612 L363 612" stroke="#16191d" stroke-width="2.6"/>
+<text x="372" y="602" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">C12</text>
+<text x="372" y="621" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">47 nF</text>
+<path d="M340 588 L340 596" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M340 626 L340 648" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M322 648 L358 648" stroke="#1f6feb" stroke-width="3"/>
+<text x="340" y="664" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0b3d91" text-anchor="middle" font-weight="bold">VREF</text>
+<path d="M440 524 L440 600 L522 562 Z" fill="#fff" stroke="#16191d" stroke-width="2.2"/>
+<text x="454" y="549" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16191d" text-anchor="start" font-weight="bold">+</text>
+<text x="454" y="588" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#16191d" text-anchor="start" font-weight="bold">–</text>
+<text x="470" y="584" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">U1C</text>
+<text x="432" y="537" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">10</text>
+<text x="432" y="597" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">9</text>
+<text x="528" y="554" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">8</text>
+<path d="M340 562 L420 562 L420 543 L440 543" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M522 562 L600 562" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="560" cy="562" r="4.5" fill="#16191d"/>
+<path d="M560 562 L560 634 L420 634 L420 581 L440 581" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<text x="608" y="567" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">GRAVES · pin 8</text>
+<text x="762" y="528" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">R9 y R10 dejan pasar la continua: el pin 8</text>
+<text x="762" y="548" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">copia el pin 7.</text>
+<text x="762" y="572" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="bold">Si no coinciden, el montaje está mal.</text>
+<text x="762" y="596" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">C11 (100 nF, de LB1 a GRAVES) solo actúa</text>
+<text x="762" y="616" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">en alterna; por eso no se dibuja.</text>
+<text x="40" y="700" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">3 · PASA ALTAS DE MEDIOS (U1D) · ENTRA POR CONDENSADORES, ASÍ QUE SU CONTINUA LA FIJA R12</text>
+<text x="40" y="767" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">PRE</text>
+<path d="M82 762 L120 762" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M120 745 L120 779" stroke="#16191d" stroke-width="2.6"/>
+<path d="M136 745 L136 779" stroke="#16191d" stroke-width="2.6"/>
+<text x="128" y="736" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="middle" font-weight="bold">C13</text>
+<text x="128" y="802" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="normal">10 nF</text>
+<path d="M136 762 L230 762" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="230" cy="762" r="4.5" fill="#16191d"/>
+<text x="216" y="750" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">MH1</text>
+<path d="M230 745 L230 779" stroke="#16191d" stroke-width="2.6"/>
+<path d="M246 745 L246 779" stroke="#16191d" stroke-width="2.6"/>
+<text x="238" y="736" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="middle" font-weight="bold">C14</text>
+<text x="238" y="802" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="middle" font-weight="normal">10 nF</text>
+<path d="M246 762 L340 762" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="340" cy="762" r="4.5" fill="#16191d"/>
+<text x="348" y="748" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#0b3d91" text-anchor="start" font-weight="bold">MH2 · pin 13</text>
+<path d="M340 762 L340 788" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<rect x="327.0" y="788" width="26" height="50" fill="#fff" stroke="#16191d" stroke-width="2"/>
+<text x="365.0" y="812" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">R12</text>
+<text x="365.0" y="831" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">56 k</text>
+<path d="M340 838 L340 860" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M322 860 L358 860" stroke="#1f6feb" stroke-width="3"/>
+<text x="340" y="876" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#0b3d91" text-anchor="middle" font-weight="bold">VREF</text>
+<path d="M440 724 L440 800 L522 762 Z" fill="#fff" stroke="#16191d" stroke-width="2.2"/>
+<text x="454" y="749" font-family="Helvetica, Arial, sans-serif" font-size="16" fill="#16191d" text-anchor="start" font-weight="bold">+</text>
+<text x="454" y="788" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#16191d" text-anchor="start" font-weight="bold">–</text>
+<text x="470" y="784" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">U1D</text>
+<text x="432" y="737" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">13</text>
+<text x="432" y="797" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="end" font-weight="normal">12</text>
+<text x="528" y="754" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">14</text>
+<path d="M340 762 L420 762 L420 743 L440 743" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<path d="M522 762 L600 762" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="560" cy="762" r="4.5" fill="#16191d"/>
+<path d="M560 762 L560 834 L420 834 L420 781 L440 781" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<text x="608" y="767" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">MED_HP · pin 14</text>
+<text x="762" y="728" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">C13 y C14 bloquean la continua: el pin 13</text>
+<text x="762" y="748" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">NO copia al pin 7.</text>
+<text x="762" y="772" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">Su único apoyo en continua es R12. Si R12</text>
+<text x="762" y="792" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#5b6472" text-anchor="start" font-weight="normal">se abre, el pin 13 flota y el pin 14 miente.</text>
+<text x="762" y="816" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="bold">Era la avería que encontraste.</text>
+<rect x="820" y="92" width="340" height="268" rx="5" fill="#fbfdff" stroke="#1f6feb" stroke-width="1.5"/>
+<text x="846" y="116" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#0b3d91" text-anchor="start" font-weight="bold">RED VREF · LOS 7 PUNTOS</text>
+<text x="846" y="134" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="start" font-weight="normal">Todos son el MISMO nodo: 1,65 V</text>
+<path d="M876 150 L876 340" fill="none" stroke="#16191d" stroke-width="3" stroke-linecap="square"/>
+<path d="M876 162 L898 162" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="162" r="3.6" fill="#16191d"/>
+<text x="906" y="166" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pin 1 del zócalo (salida U1A)</text>
+<path d="M876 188 L898 188" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="188" r="3.6" fill="#16191d"/>
+<text x="906" y="192" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pin 2 del zócalo</text>
+<path d="M876 214 L898 214" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="214" r="3.6" fill="#16191d"/>
+<text x="906" y="218" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pata de R6 que no va al pin 5</text>
+<path d="M876 240 L898 240" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="240" r="3.6" fill="#16191d"/>
+<text x="906" y="244" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pata de R12 que no va al pin 13</text>
+<path d="M876 266 L898 266" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="266" r="3.6" fill="#16191d"/>
+<text x="906" y="270" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pata de C10 que no va a R8</text>
+<path d="M876 292 L898 292" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="292" r="3.6" fill="#16191d"/>
+<text x="906" y="296" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">pata de C12 que no va al pin 10</text>
+<path d="M876 318 L898 318" fill="none" stroke="#16191d" stroke-width="2.0" stroke-linecap="square"/>
+<circle cx="876" cy="318" r="3.6" fill="#16191d"/>
+<text x="906" y="322" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#16191d" text-anchor="start" font-weight="normal">JBUS pin 4</text>
+<text x="846" y="352" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#b4232a" text-anchor="start" font-weight="bold">Recórrelos: donde salte el valor, ahí está el corte.</text>
+<rect x="40" y="900" width="1120" height="172" rx="5" fill="#fff" stroke="#c6ccd4" stroke-width="1.5"/>
+<text x="58" y="926" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#16191d" text-anchor="start" font-weight="bold">CONDENSADORES DE LA T1 · TIPO EXIGIDO POR EL BOM</text>
+<text x="58" y="946" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="start" font-weight="normal">Solo C1 y C8 pueden llevar franja de polaridad. Una franja en cualquiera de los otros significa componente equivocado.</text>
+<text x="58" y="972" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C1</text>
+<text x="104" y="972" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">100 µF electrolítico</text>
+<text x="58" y="992" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C2</text>
+<text x="104" y="992" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">100 nF cerámico</text>
+<text x="58" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C4</text>
+<text x="104" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">100 nF cerámico</text>
+<text x="58" y="1032" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C8</text>
+<text x="104" y="1032" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">10 µF electrolítico</text>
+<text x="58" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C9</text>
+<text x="104" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">1 µF PELÍCULA</text>
+<text x="298" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+<text x="618" y="972" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C10</text>
+<text x="664" y="972" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">10 µF BIPOLAR</text>
+<text x="858" y="972" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+<text x="618" y="992" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C11</text>
+<text x="664" y="992" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">100 nF película</text>
+<text x="858" y="992" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+<text x="618" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C12</text>
+<text x="664" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">47 nF película</text>
+<text x="858" y="1012" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+<text x="618" y="1032" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C13</text>
+<text x="664" y="1032" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">10 nF película</text>
+<text x="858" y="1032" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+<text x="618" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#16191d" text-anchor="start" font-weight="bold">C14</text>
+<text x="664" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#b4232a" text-anchor="start" font-weight="bold">10 nF película</text>
+<text x="858" y="1052" font-family="Helvetica, Arial, sans-serif" font-size="11" fill="#b4232a" text-anchor="start" font-weight="normal">sin franja</text>
+</g>
+<rect x="25" y="1728" width="1190" height="390" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
+<rect x="26" y="1729" width="1188" height="33" rx="5" fill="#eef2f7"/>
+<path d="M25 1762 L1215 1762" stroke="#c6ccd4" stroke-width="1.5"/>
+<text x="41" y="1751" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">U1 · LM324N · QUÉ ES CADA PIN Y QUÉ DEBE MEDIR EN REPOSO (SIN SEÑAL)</text>
+<g transform="translate(0,1116)">
 <rect x="520" y="676" width="200" height="252" rx="5" fill="#fff" stroke="#16191d" stroke-width="2.2"/>
 <path d="M609 676 A11 11 0 0 0 631 676" fill="none" stroke="#16191d" stroke-width="2.2"/>
 <text x="620" y="806" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#16191d" text-anchor="middle" font-weight="bold">U1</text>
@@ -184,139 +378,140 @@
 <text x="1064" y="923" font-family="Helvetica, Arial, sans-serif" font-size="12" fill="#5b6472" text-anchor="start" font-weight="normal">OUT3</text>
 <text x="50" y="964" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Los cuatro amplificadores polarizan en VREF, así que en reposo las trece patillas de señal deben estar en 1,65 V: solo el pin 4 (5 V) y el pin 11 (0 V) se salen.</text>
 <text x="50" y="986" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#b4232a" text-anchor="start" font-weight="bold">PIN 7 Y PIN 8 ESTÁN UNIDOS EN CONTINUA por R9 + R10 (10 k + 10 k): en reposo tienen que leer lo mismo salvo unos pocos mV de diferencia (corriente de polarización). Si no, el montaje no es el del esquema.</text>
-<rect x="25" y="1020" width="1190" height="497" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
-<rect x="26" y="1021" width="1188" height="33" rx="5" fill="#eef2f7"/>
-<path d="M25 1054 L1215 1054" stroke="#c6ccd4" stroke-width="1.5"/>
-<text x="41" y="1043" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">MEDIDAS EN OHMIOS · FUENTE APAGADA Y PINZAS DESCONECTADAS, U1 FUERA DEL ZÓCALO</text>
-<rect x="26" y="1054" width="1188" height="30" fill="#eff3f7"/>
-<text x="41" y="1074" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Entre estos dos puntos</text>
-<text x="371" y="1074" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Esperado</text>
-<text x="561" y="1074" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Qué significa</text>
-<path d="M26 1084 L1214 1084" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1107" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ↔ GND</text>
-<text x="371" y="1107" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 kΩ</text>
-<text x="561" y="1107" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R3. Si da 27 kΩ, la resistencia montada ahí es la de R11</text>
-<rect x="26" y="1120" width="1188" height="36" fill="#f6f8fa"/>
-<path d="M26 1120 L1214 1120" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1143" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ↔ +3.3VA</text>
-<text x="371" y="1143" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 kΩ</text>
-<text x="561" y="1143" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R2. Abierto = soldadura fría o pata levantada</text>
-<path d="M26 1156 L1214 1156" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1179" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+3V3 ↔ +3.3VA</text>
-<text x="371" y="1179" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 Ω</text>
-<text x="561" y="1179" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R1. Abierto = no llega el riel filtrado al divisor</text>
-<rect x="26" y="1192" width="1188" height="36" fill="#f6f8fa"/>
-<path d="M26 1192 L1214 1192" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1215" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+5V ↔ +3V3</text>
-<text x="371" y="1215" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">abierto</text>
-<text x="561" y="1215" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Cualquier valor bajo, o un salto de diodo, explica que +3V3 suba a 4,4 V</text>
-<path d="M26 1228 L1214 1228" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1251" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+5V ↔ GND</text>
-<text x="371" y="1251" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">sin corto</text>
-<text x="561" y="1251" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">0 Ω = corto; no vuelva a encender hasta encontrarlo</text>
-<rect x="26" y="1264" width="1188" height="36" fill="#f6f8fa"/>
-<path d="M26 1264 L1214 1264" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1287" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VREF ↔ GND</text>
-<text x="371" y="1287" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">sin corto</text>
-<text x="561" y="1287" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">0 Ω = VREF a masa; revise C8 y la pista de VREF</text>
-<path d="M26 1300 L1214 1300" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1323" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 4 ↔ +5V</text>
-<text x="41" y="1342" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 11 ↔ GND</text>
-<text x="371" y="1323" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 0 Ω</text>
-<text x="561" y="1323" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Abierto = U1 se queda sin alimentación al insertarlo</text>
-<rect x="26" y="1355" width="1188" height="36" fill="#f6f8fa"/>
-<path d="M26 1355 L1214 1355" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1378" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 5 ↔ pin 1</text>
-<text x="371" y="1378" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 100 kΩ</text>
-<text x="561" y="1378" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Camino de R6: polariza en VREF el + del preamplificador</text>
-<path d="M26 1391 L1214 1391" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1414" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 13 ↔ pin 1</text>
-<text x="371" y="1414" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 56 kΩ</text>
-<text x="561" y="1414" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Camino de R12. Abierto = el pin 13 flota y el pin 14 miente</text>
-<rect x="26" y="1427" width="1188" height="36" fill="#f6f8fa"/>
-<path d="M26 1427 L1214 1427" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1450" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 5 ↔ GND</text>
-<text x="371" y="1450" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">abierto</text>
-<text x="561" y="1450" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Una fuga aquí baja el pin 5 por debajo de VREF</text>
-<text x="41" y="1487" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="normal">No basta apagar la fuente: retire también sus pinzas. Una salida conectada puede tirar +3.3VA a 0 V y entonces VDIV ↔ GND leería R2∥R3 ≈ 5 kΩ, que parece falla y no lo es.</text>
-<text x="41" y="1507" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="normal">C1 y C8 se cargan con la corriente del ohmímetro: espere a que la lectura se estabilice antes de anotarla.</text>
-<rect x="25" y="1533" width="1190" height="584" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
-<rect x="26" y="1534" width="1188" height="33" rx="5" fill="#eef2f7"/>
-<path d="M25 1567 L1215 1567" stroke="#c6ccd4" stroke-width="1.5"/>
-<text x="41" y="1556" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">SU LECTURA DE 2,4 V · QUÉ SIGNIFICA</text>
-<rect x="26" y="1567" width="1188" height="30" fill="#eff3f7"/>
-<text x="41" y="1587" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Lo que mida ahora</text>
-<text x="331" y="1587" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Diagnóstico</text>
-<text x="751" y="1587" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Qué hacer</text>
-<path d="M26 1597 L1214 1597" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Pin 7 y pin 14 = 1,02 V</text>
-<text x="41" y="1639" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">con pin 1 = 1,65 V</text>
-<text x="331" y="1620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Los dos se polarizan desde VREF, por R6</text>
-<text x="331" y="1639" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">(100 k) y R12 (56 k). Que ambos caigan al</text>
-<text x="331" y="1658" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">mismo valor apunta al riel VREF, no a los</text>
-<text x="331" y="1677" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">amplificadores</text>
-<text x="751" y="1620" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Medir pin 5 y pin 13: si también dan 1,02 V</text>
-<text x="751" y="1639" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">el fallo está en la polarización. Seguir la</text>
-<text x="751" y="1658" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pata lejana de R6 y de R12: deben dar</text>
-<text x="751" y="1677" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">1,65 V y tener continuidad con el pin 1</text>
-<rect x="26" y="1690" width="1188" height="112" fill="#f6f8fa"/>
-<path d="M26 1690 L1214 1690" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1713" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Pin 7 ≠ pin 8</text>
-<text x="331" y="1713" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Imposible con el esquema: R9 + R10 los</text>
-<text x="331" y="1732" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">unen en continua. O hay un error de</text>
-<text x="331" y="1751" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">montaje en R9/R10/C12, o una de las dos</text>
-<text x="331" y="1770" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">salidas está oscilando y el multímetro</text>
-<text x="331" y="1789" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">promedia la oscilación</text>
-<text x="751" y="1713" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Osciloscopio en AC y µs/div sobre pin 7 y</text>
-<text x="751" y="1732" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pin 14. Si oscilan, revisar C4 entre los</text>
-<text x="751" y="1751" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pines 4 y 11. Si no, medir R9 y R10 en</text>
-<text x="751" y="1770" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">ohmios y comprobar que C12 no esté en</text>
-<text x="751" y="1789" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">corto</text>
-<path d="M26 1802 L1214 1802" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1825" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">El canal de 3,3 V sube</text>
-<text x="41" y="1844" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">al encender el de 5 V</text>
-<text x="41" y="1863" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">(4,42 V medidos)</text>
-<text x="331" y="1825" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Algo inyecta +5V en la red +3V3. Una</text>
-<text x="331" y="1844" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">fuente en CV solo entrega corriente, no la</text>
-<text x="331" y="1863" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">absorbe, así que el riel se va hacia arriba</text>
-<text x="751" y="1825" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Apagar el canal de 5 V: ¿vuelve a 3,3 V?</text>
-<text x="751" y="1844" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Con todo desconectado, +5V ↔ +3V3 debe</text>
-<text x="751" y="1863" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">dar abierto en el ohmímetro</text>
-<rect x="26" y="1876" width="1188" height="55" fill="#f6f8fa"/>
-<path d="M26 1876 L1214 1876" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1899" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV = la mitad exacta</text>
-<text x="41" y="1918" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">de +3.3VA</text>
-<text x="331" y="1899" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">El divisor está sano (R2 = R3): lo que</text>
-<text x="331" y="1918" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">falla es el riel, no las resistencias</text>
-<text x="751" y="1899" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Arreglar primero el riel; VDIV se corrige</text>
-<text x="751" y="1918" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">solo cuando +3.3VA vuelva a 3,3 V</text>
-<path d="M26 1931 L1214 1931" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="1954" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+3.3VA ≈ 3,3 V</text>
-<text x="41" y="1973" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">y VDIV = 2,4 V</text>
-<text x="331" y="1954" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">R3 vale 27 kΩ en vez de 10 kΩ: R3 y R11</text>
-<text x="331" y="1973" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">quedaron intercambiadas (R11 = 27 kΩ y</text>
-<text x="331" y="1992" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">también se monta en la T1)</text>
-<text x="751" y="1954" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Apagar y medir VDIV ↔ GND. Si da 27 kΩ,</text>
-<text x="751" y="1973" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">poner la de 10 kΩ en R3 y la de 27 kΩ</text>
-<text x="751" y="1992" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">en R11 (filtro de medios de U1D)</text>
-<rect x="26" y="2005" width="1188" height="55" fill="#f6f8fa"/>
-<path d="M26 2005 L1214 2005" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="2028" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV = 1,65 V pero</text>
-<text x="41" y="2047" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">la salida = 2,4 V</text>
-<text x="331" y="2028" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">El seguidor no realimenta: falta el</text>
-<text x="331" y="2047" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">puente del pin 1 al pin 2</text>
-<text x="751" y="2028" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Verificar ese puente y que VDIV entre</text>
-<text x="751" y="2047" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">por el pin 3, no por el pin 2</text>
-<path d="M26 2060 L1214 2060" stroke="#c6ccd4" stroke-width="1"/>
-<text x="41" y="2083" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ≈ 0 V</text>
-<text x="41" y="2102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">o inestable</text>
-<text x="331" y="2083" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">La masa del canal de 3,3 V no está unida</text>
-<text x="331" y="2102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">a GND, o R2 está abierta</text>
-<text x="751" y="2083" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Unir las masas de los dos canales de la</text>
-<text x="751" y="2102" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">fuente y medir R2</text>
-<rect x="25" y="2133" width="1190" height="104" rx="6" fill="#fff5e6" stroke="#d97706" stroke-width="1.6"/>
-<text x="45" y="2161" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#16191d" text-anchor="start" font-weight="bold">ORDEN DE TRABAJO:  1) comprobar que +3V3 se queda en 3,3 V con el canal de 5 V encendido   →   2) medir +3.3VA   →   3) medir VDIV</text>
-<text x="45" y="2185" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">→   4) solo con VREF = 1,65 V, inyectar señal. Toda la cadena polariza sobre VREF: con la referencia mal, PRE, GRAVES y MED_HP no significan nada.</text>
-<text x="45" y="2215" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#b4232a" text-anchor="start" font-weight="bold">PELIGRO: con el riel en 4,4 V no conecte la T4. El ESP32 es de 3,3 V y su máximo absoluto son 3,6 V: se destruye antes de que pueda medir nada.</text>
-<text x="1210" y="2263" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="end" font-weight="normal">Generado por herramientas/generar_medidas_vref.py · circuito según generar_esquematico.py</text>
+</g>
+<rect x="25" y="2134" width="1190" height="497" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
+<rect x="26" y="2135" width="1188" height="33" rx="5" fill="#eef2f7"/>
+<path d="M25 2168 L1215 2168" stroke="#c6ccd4" stroke-width="1.5"/>
+<text x="41" y="2157" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">MEDIDAS EN OHMIOS · FUENTE APAGADA Y PINZAS DESCONECTADAS, U1 FUERA DEL ZÓCALO</text>
+<rect x="26" y="2168" width="1188" height="30" fill="#eff3f7"/>
+<text x="41" y="2188" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Entre estos dos puntos</text>
+<text x="371" y="2188" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Esperado</text>
+<text x="561" y="2188" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Qué significa</text>
+<path d="M26 2198 L1214 2198" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2221" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ↔ GND</text>
+<text x="371" y="2221" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 kΩ</text>
+<text x="561" y="2221" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R3. Si da 27 kΩ, la resistencia montada ahí es la de R11</text>
+<rect x="26" y="2234" width="1188" height="36" fill="#f6f8fa"/>
+<path d="M26 2234 L1214 2234" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2257" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ↔ +3.3VA</text>
+<text x="371" y="2257" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 kΩ</text>
+<text x="561" y="2257" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R2. Abierto = soldadura fría o pata levantada</text>
+<path d="M26 2270 L1214 2270" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2293" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+3V3 ↔ +3.3VA</text>
+<text x="371" y="2293" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 10 Ω</text>
+<text x="561" y="2293" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Es R1. Abierto = no llega el riel filtrado al divisor</text>
+<rect x="26" y="2306" width="1188" height="36" fill="#f6f8fa"/>
+<path d="M26 2306 L1214 2306" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2329" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+5V ↔ +3V3</text>
+<text x="371" y="2329" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">abierto</text>
+<text x="561" y="2329" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Cualquier valor bajo, o un salto de diodo, explica que +3V3 suba a 4,4 V</text>
+<path d="M26 2342 L1214 2342" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2365" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+5V ↔ GND</text>
+<text x="371" y="2365" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">sin corto</text>
+<text x="561" y="2365" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">0 Ω = corto; no vuelva a encender hasta encontrarlo</text>
+<rect x="26" y="2378" width="1188" height="36" fill="#f6f8fa"/>
+<path d="M26 2378 L1214 2378" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2401" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VREF ↔ GND</text>
+<text x="371" y="2401" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">sin corto</text>
+<text x="561" y="2401" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">0 Ω = VREF a masa; revise C8 y la pista de VREF</text>
+<path d="M26 2414 L1214 2414" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2437" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 4 ↔ +5V</text>
+<text x="41" y="2456" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 11 ↔ GND</text>
+<text x="371" y="2437" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 0 Ω</text>
+<text x="561" y="2437" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Abierto = U1 se queda sin alimentación al insertarlo</text>
+<rect x="26" y="2469" width="1188" height="36" fill="#f6f8fa"/>
+<path d="M26 2469 L1214 2469" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2492" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 5 ↔ pin 1</text>
+<text x="371" y="2492" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 100 kΩ</text>
+<text x="561" y="2492" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Camino de R6: polariza en VREF el + del preamplificador</text>
+<path d="M26 2505 L1214 2505" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2528" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 13 ↔ pin 1</text>
+<text x="371" y="2528" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">≈ 56 kΩ</text>
+<text x="561" y="2528" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Camino de R12. Abierto = el pin 13 flota y el pin 14 miente</text>
+<rect x="26" y="2541" width="1188" height="36" fill="#f6f8fa"/>
+<path d="M26 2541 L1214 2541" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2564" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Zócalo pin 5 ↔ GND</text>
+<text x="371" y="2564" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">abierto</text>
+<text x="561" y="2564" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Una fuga aquí baja el pin 5 por debajo de VREF</text>
+<text x="41" y="2601" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="normal">No basta apagar la fuente: retire también sus pinzas. Una salida conectada puede tirar +3.3VA a 0 V y entonces VDIV ↔ GND leería R2∥R3 ≈ 5 kΩ, que parece falla y no lo es.</text>
+<text x="41" y="2621" font-family="Helvetica, Arial, sans-serif" font-size="12.5" fill="#b4232a" text-anchor="start" font-weight="normal">C1 y C8 se cargan con la corriente del ohmímetro: espere a que la lectura se estabilice antes de anotarla.</text>
+<rect x="25" y="2647" width="1190" height="584" rx="6" fill="#ffffff" stroke="#c6ccd4" stroke-width="1.5"/>
+<rect x="26" y="2648" width="1188" height="33" rx="5" fill="#eef2f7"/>
+<path d="M25 2681 L1215 2681" stroke="#c6ccd4" stroke-width="1.5"/>
+<text x="41" y="2670" font-family="Helvetica, Arial, sans-serif" font-size="14" fill="#16191d" text-anchor="start" font-weight="bold">SU LECTURA DE 2,4 V · QUÉ SIGNIFICA</text>
+<rect x="26" y="2681" width="1188" height="30" fill="#eff3f7"/>
+<text x="41" y="2701" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Lo que mida ahora</text>
+<text x="331" y="2701" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Diagnóstico</text>
+<text x="751" y="2701" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Qué hacer</text>
+<path d="M26 2711 L1214 2711" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2734" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Pin 7 y pin 14 = 1,02 V</text>
+<text x="41" y="2753" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">con pin 1 = 1,65 V</text>
+<text x="331" y="2734" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Los dos se polarizan desde VREF, por R6</text>
+<text x="331" y="2753" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">(100 k) y R12 (56 k). Que ambos caigan al</text>
+<text x="331" y="2772" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">mismo valor apunta al riel VREF, no a los</text>
+<text x="331" y="2791" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">amplificadores</text>
+<text x="751" y="2734" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Medir pin 5 y pin 13: si también dan 1,02 V</text>
+<text x="751" y="2753" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">el fallo está en la polarización. Seguir la</text>
+<text x="751" y="2772" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pata lejana de R6 y de R12: deben dar</text>
+<text x="751" y="2791" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">1,65 V y tener continuidad con el pin 1</text>
+<rect x="26" y="2804" width="1188" height="112" fill="#f6f8fa"/>
+<path d="M26 2804 L1214 2804" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2827" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">Pin 7 ≠ pin 8</text>
+<text x="331" y="2827" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Imposible con el esquema: R9 + R10 los</text>
+<text x="331" y="2846" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">unen en continua. O hay un error de</text>
+<text x="331" y="2865" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">montaje en R9/R10/C12, o una de las dos</text>
+<text x="331" y="2884" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">salidas está oscilando y el multímetro</text>
+<text x="331" y="2903" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">promedia la oscilación</text>
+<text x="751" y="2827" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Osciloscopio en AC y µs/div sobre pin 7 y</text>
+<text x="751" y="2846" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pin 14. Si oscilan, revisar C4 entre los</text>
+<text x="751" y="2865" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">pines 4 y 11. Si no, medir R9 y R10 en</text>
+<text x="751" y="2884" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">ohmios y comprobar que C12 no esté en</text>
+<text x="751" y="2903" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">corto</text>
+<path d="M26 2916 L1214 2916" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="2939" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">El canal de 3,3 V sube</text>
+<text x="41" y="2958" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">al encender el de 5 V</text>
+<text x="41" y="2977" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">(4,42 V medidos)</text>
+<text x="331" y="2939" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">Algo inyecta +5V en la red +3V3. Una</text>
+<text x="331" y="2958" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">fuente en CV solo entrega corriente, no la</text>
+<text x="331" y="2977" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">absorbe, así que el riel se va hacia arriba</text>
+<text x="751" y="2939" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Apagar el canal de 5 V: ¿vuelve a 3,3 V?</text>
+<text x="751" y="2958" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Con todo desconectado, +5V ↔ +3V3 debe</text>
+<text x="751" y="2977" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">dar abierto en el ohmímetro</text>
+<rect x="26" y="2990" width="1188" height="55" fill="#f6f8fa"/>
+<path d="M26 2990 L1214 2990" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="3013" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV = la mitad exacta</text>
+<text x="41" y="3032" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">de +3.3VA</text>
+<text x="331" y="3013" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">El divisor está sano (R2 = R3): lo que</text>
+<text x="331" y="3032" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">falla es el riel, no las resistencias</text>
+<text x="751" y="3013" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Arreglar primero el riel; VDIV se corrige</text>
+<text x="751" y="3032" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">solo cuando +3.3VA vuelva a 3,3 V</text>
+<path d="M26 3045 L1214 3045" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="3068" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">+3.3VA ≈ 3,3 V</text>
+<text x="41" y="3087" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">y VDIV = 2,4 V</text>
+<text x="331" y="3068" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">R3 vale 27 kΩ en vez de 10 kΩ: R3 y R11</text>
+<text x="331" y="3087" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">quedaron intercambiadas (R11 = 27 kΩ y</text>
+<text x="331" y="3106" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">también se monta en la T1)</text>
+<text x="751" y="3068" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Apagar y medir VDIV ↔ GND. Si da 27 kΩ,</text>
+<text x="751" y="3087" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">poner la de 10 kΩ en R3 y la de 27 kΩ</text>
+<text x="751" y="3106" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">en R11 (filtro de medios de U1D)</text>
+<rect x="26" y="3119" width="1188" height="55" fill="#f6f8fa"/>
+<path d="M26 3119 L1214 3119" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="3142" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV = 1,65 V pero</text>
+<text x="41" y="3161" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">la salida = 2,4 V</text>
+<text x="331" y="3142" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">El seguidor no realimenta: falta el</text>
+<text x="331" y="3161" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">puente del pin 1 al pin 2</text>
+<text x="751" y="3142" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Verificar ese puente y que VDIV entre</text>
+<text x="751" y="3161" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">por el pin 3, no por el pin 2</text>
+<path d="M26 3174 L1214 3174" stroke="#c6ccd4" stroke-width="1"/>
+<text x="41" y="3197" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">VDIV ≈ 0 V</text>
+<text x="41" y="3216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">o inestable</text>
+<text x="331" y="3197" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">La masa del canal de 3,3 V no está unida</text>
+<text x="331" y="3216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="bold">a GND, o R2 está abierta</text>
+<text x="751" y="3197" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">Unir las masas de los dos canales de la</text>
+<text x="751" y="3216" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#5b6472" text-anchor="start" font-weight="normal">fuente y medir R2</text>
+<rect x="25" y="3247" width="1190" height="104" rx="6" fill="#fff5e6" stroke="#d97706" stroke-width="1.6"/>
+<text x="45" y="3275" font-family="Helvetica, Arial, sans-serif" font-size="15" fill="#16191d" text-anchor="start" font-weight="bold">ORDEN DE TRABAJO:  1) comprobar que +3V3 se queda en 3,3 V con el canal de 5 V encendido   →   2) medir +3.3VA   →   3) medir VDIV</text>
+<text x="45" y="3299" font-family="Helvetica, Arial, sans-serif" font-size="13" fill="#16191d" text-anchor="start" font-weight="normal">→   4) solo con VREF = 1,65 V, inyectar señal. Toda la cadena polariza sobre VREF: con la referencia mal, PRE, GRAVES y MED_HP no significan nada.</text>
+<text x="45" y="3329" font-family="Helvetica, Arial, sans-serif" font-size="13.5" fill="#b4232a" text-anchor="start" font-weight="bold">PELIGRO: con el riel en 4,4 V no conecte la T4. El ESP32 es de 3,3 V y su máximo absoluto son 3,6 V: se destruye antes de que pueda medir nada.</text>
+<text x="1210" y="3377" font-family="Helvetica, Arial, sans-serif" font-size="11.5" fill="#5b6472" text-anchor="end" font-weight="normal">Generado por herramientas/generar_medidas_vref.py · circuito según generar_esquematico.py</text>
 </svg>

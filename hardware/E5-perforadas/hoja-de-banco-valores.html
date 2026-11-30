@@ -1,0 +1,1270 @@
+<meta charset="utf-8">
+<title>Banco E.5 · hoja de medidas interactiva</title>
+
+<style>
+/* ---------------------------------------------------------------- tokens
+   Paleta heredada de herramientas/generar_medidas_vref.py para que esta
+   herramienta y la hoja impresa de VREF se lean como el mismo documento. */
+:root {
+  --fondo:        #f1f4f8;
+  --panel:        #ffffff;
+  --panel-alt:    #f6f8fa;
+  --titulo-bg:    #eef2f7;
+  --marco:        #c6ccd4;
+  --marco-suave:  #dde3ea;
+  --tinta:        #16191d;
+  --suave:        #5b6472;
+  --dc-bg:        #e6f0ff;
+  --dc-borde:     #1f6feb;
+  --dc-txt:       #0b3d91;
+  --aviso-bg:     #fff5e6;
+  --aviso-borde:  #d97706;
+  --aviso-txt:    #7a4a06;
+  --falla:        #b4232a;
+  --falla-bg:     #fdecec;
+  --ok:           #16794a;
+  --ok-bg:        #e8f6ee;
+  --ok-borde:     #4caa7d;
+  --campo-bg:     #ffffff;
+  --sombra:       0 1px 2px rgba(22,25,29,.06), 0 4px 16px rgba(22,25,29,.05);
+  --sombra-barra: 0 2px 12px rgba(22,25,29,.10);
+
+  --sans: ui-sans-serif, -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --fondo:       #0e1116;
+    --panel:       #161b22;
+    --panel-alt:   #1b222b;
+    --titulo-bg:   #1c232c;
+    --marco:       #2b333e;
+    --marco-suave: #222a34;
+    --tinta:       #e3e9f0;
+    --suave:       #94a1b2;
+    --dc-bg:       #112441;
+    --dc-borde:    #4d93f5;
+    --dc-txt:      #b2d1ff;
+    --aviso-bg:    #2b2008;
+    --aviso-borde: #d79a3c;
+    --aviso-txt:   #e8c48a;
+    --falla:       #ff7b7b;
+    --falla-bg:    #341618;
+    --ok:          #52c98a;
+    --ok-bg:       #11291d;
+    --ok-borde:    #2d7d55;
+    --campo-bg:    #0e1319;
+    --sombra:      0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    --sombra-barra:0 2px 14px rgba(0,0,0,.5);
+  }
+}
+
+:root[data-theme="dark"] {
+  --fondo:       #0e1116;
+  --panel:       #161b22;
+  --panel-alt:   #1b222b;
+  --titulo-bg:   #1c232c;
+  --marco:       #2b333e;
+  --marco-suave: #222a34;
+  --tinta:       #e3e9f0;
+  --suave:       #94a1b2;
+  --dc-bg:       #112441;
+  --dc-borde:    #4d93f5;
+  --dc-txt:      #b2d1ff;
+  --aviso-bg:    #2b2008;
+  --aviso-borde: #d79a3c;
+  --aviso-txt:   #e8c48a;
+  --falla:       #ff7b7b;
+  --falla-bg:    #341618;
+  --ok:          #52c98a;
+  --ok-bg:       #11291d;
+  --ok-borde:    #2d7d55;
+  --campo-bg:    #0e1319;
+  --sombra:      0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  --sombra-barra:0 2px 14px rgba(0,0,0,.5);
+}
+
+/* ------------------------------------------------------------------ base */
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+.hoja {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 2.25rem 1.1rem 5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2.5rem;
+}
+h1, h2, h3 { text-wrap: balance; margin: 0; letter-spacing: -0.015em; }
+h1 { font-size: clamp(1.7rem, 4.5vw, 2.4rem); line-height: 1.15; font-weight: 700; }
+h2 { font-size: 1.28rem; font-weight: 700; }
+h3 { font-size: 1rem; font-weight: 650; }
+p  { margin: 0; }
+code, .mono { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+a { color: var(--dc-borde); }
+:focus-visible { outline: 2px solid var(--dc-borde); outline-offset: 2px; border-radius: 3px; }
+* { box-sizing: border-box; }
+
+.eyebrow {
+  font-size: .71rem; font-weight: 700; letter-spacing: .12em;
+  text-transform: uppercase; color: var(--suave);
+}
+
+header.cabecera {
+  display: flex; flex-direction: column; gap: .65rem;
+  padding-bottom: 1.5rem; border-bottom: 2px solid var(--marco);
+}
+header.cabecera .lede { font-size: 1.04rem; color: var(--suave); max-width: 64ch; }
+
+section { display: flex; flex-direction: column; gap: 1rem; }
+.sec-cabeza { display: flex; flex-direction: column; gap: .25rem; }
+.sec-cabeza p { color: var(--suave); max-width: 70ch; }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--marco);
+  border-radius: 7px; box-shadow: var(--sombra); overflow: hidden;
+}
+.panel > .panel-titulo {
+  background: var(--titulo-bg); border-bottom: 1px solid var(--marco);
+  padding: .55rem .9rem; display: flex; flex-wrap: wrap;
+  align-items: baseline; gap: .2rem .6rem;
+}
+.panel > .panel-titulo .sub { font-size: .83rem; color: var(--suave); }
+.panel > .panel-titulo .cuenta {
+  margin-left: auto; font-family: var(--mono); font-size: .76rem; color: var(--suave);
+  font-variant-numeric: tabular-nums;
+}
+.panel-cuerpo { padding: .9rem; display: flex; flex-direction: column; gap: .8rem; }
+
+/* ------------------------------------------------------------ barra fija */
+.barra {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--panel); border-bottom: 1px solid var(--marco);
+  box-shadow: var(--sombra-barra);
+}
+.barra-in {
+  max-width: 1120px; margin: 0 auto; padding: .55rem 1.1rem;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem;
+}
+.barra .marca { font-weight: 700; font-size: .92rem; letter-spacing: -.01em; }
+.barra .espacio { flex: 1 1 auto; }
+.pastilla {
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: .78rem; font-weight: 700; padding: .2rem .5rem;
+  border-radius: 999px; border: 1px solid var(--marco);
+  background: var(--panel-alt); color: var(--suave); white-space: nowrap;
+}
+.pastilla.mal { background: var(--falla-bg); border-color: var(--falla); color: var(--falla); }
+.pastilla.bien { background: var(--ok-bg); border-color: var(--ok-borde); color: var(--ok); }
+
+button {
+  font: inherit; font-size: .82rem; font-weight: 600;
+  padding: .3rem .7rem; border-radius: 5px; cursor: pointer;
+  background: var(--panel-alt); color: var(--tinta);
+  border: 1px solid var(--marco);
+}
+button:hover { border-color: var(--dc-borde); color: var(--dc-txt); }
+button.primario { background: var(--dc-bg); border-color: var(--dc-borde); color: var(--dc-txt); }
+
+/* --------------------------------------------------------- filas medibles */
+.medidas { display: flex; flex-direction: column; gap: .28rem; }
+.pines { display: grid; grid-template-columns: 1fr 1fr; gap: .28rem .85rem; }
+
+.fila {
+  display: flex; align-items: center; gap: .4rem;
+  padding: .26rem .34rem; border-radius: 5px;
+  background: var(--panel-alt); border: 1px solid var(--marco-suave);
+  border-left-width: 3px; min-width: 0; cursor: text;
+}
+.fila.der { flex-direction: row-reverse; }
+.fila.ok  { border-left-color: var(--ok-borde); background: var(--ok-bg); }
+.fila.mal { border-left-color: var(--falla); background: var(--falla-bg); }
+.fila.info{ border-left-color: var(--dc-borde); }
+.fila.alim{ border-left-color: var(--aviso-borde); background: var(--aviso-bg); }
+
+.fila .n {
+  flex: none; font-family: var(--mono); font-weight: 700; font-size: .78rem;
+  min-width: 1.45rem; text-align: center; padding: .05rem 0;
+  border-radius: 3px; background: var(--tinta); color: var(--panel);
+}
+.fila .etq {
+  flex: 1 1 auto; min-width: 0; font-family: var(--mono); font-size: .77rem;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.fila.der .etq { text-align: right; }
+.fila .etq em { font-style: normal; color: var(--suave); }
+.fila .esp {
+  flex: none; font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: .74rem; color: var(--suave); white-space: nowrap;
+}
+.fila input {
+  flex: none; width: 4.4rem; font: inherit; font-family: var(--mono);
+  font-variant-numeric: tabular-nums; font-size: .82rem; font-weight: 700;
+  text-align: right; padding: .14rem .3rem;
+  background: var(--campo-bg); color: var(--tinta);
+  border: 1px solid var(--marco); border-radius: 4px;
+}
+.fila input::placeholder { color: var(--suave); font-weight: 400; }
+.fila.ok input  { border-color: var(--ok-borde); }
+.fila.mal input { border-color: var(--falla); }
+
+.leyenda {
+  display: flex; flex-wrap: wrap; gap: .3rem .9rem;
+  font-size: .78rem; color: var(--suave);
+}
+.leyenda b { font-weight: 650; color: var(--tinta); }
+.nota-chip { font-size: .82rem; color: var(--suave); }
+
+/* ------------------------------------------------------------ diagnóstico */
+#diag { display: flex; flex-direction: column; gap: .7rem; }
+.hallazgo {
+  border-radius: 6px; padding: .75rem .9rem; font-size: .92rem;
+  display: flex; flex-direction: column; gap: .3rem;
+  background: var(--panel); border: 1px solid var(--marco);
+  border-left: 4px solid var(--falla); box-shadow: var(--sombra);
+}
+.hallazgo.critico { border-left-color: var(--falla); background: var(--falla-bg); }
+.hallazgo.aviso   { border-left-color: var(--aviso-borde); }
+.hallazgo.todo-ok { border-left-color: var(--ok-borde); background: var(--ok-bg); }
+.hallazgo .titulo { font-weight: 700; }
+.hallazgo .titulo .mono { font-weight: 700; }
+.hallazgo .porque { color: var(--suave); font-size: .87rem; }
+.hallazgo .accion { font-size: .89rem; }
+.hallazgo .accion::before { content: "→ "; color: var(--suave); }
+
+/* ------------------------------------------------------------- tablas ref */
+.tabla-env { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+th, td {
+  text-align: left; padding: .45rem .65rem;
+  border-bottom: 1px solid var(--marco-suave); vertical-align: top;
+}
+thead th {
+  background: var(--titulo-bg); font-size: .71rem; font-weight: 700;
+  letter-spacing: .08em; text-transform: uppercase; color: var(--suave);
+  white-space: nowrap; border-bottom: 1px solid var(--marco);
+}
+tbody tr:nth-child(even) { background: var(--panel-alt); }
+tbody tr:last-child td { border-bottom: none; }
+td.num, th.num { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.v {
+  display: inline-block; font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-weight: 700; font-size: .85rem; padding: .08rem .38rem; border-radius: 3px;
+  background: var(--dc-bg); border: 1px solid var(--dc-borde); color: var(--dc-txt);
+  white-space: nowrap;
+}
+.v.gnd { background: var(--panel-alt); border-color: var(--marco); color: var(--suave); }
+
+.aviso {
+  border-radius: 6px; padding: .75rem .9rem; font-size: .92rem;
+  display: flex; flex-direction: column; gap: .3rem;
+  background: var(--aviso-bg); border: 1px solid var(--aviso-borde);
+  border-left-width: 4px; color: var(--aviso-txt);
+}
+.aviso strong { color: var(--aviso-txt); }
+.aviso.critico { background: var(--falla-bg); border-color: var(--falla); color: var(--tinta); }
+.aviso.critico strong { color: var(--falla); }
+
+.firmas { display: flex; flex-direction: column; gap: .65rem; }
+.firma {
+  background: var(--panel); border: 1px solid var(--marco);
+  border-left: 4px solid var(--falla); border-radius: 6px;
+  padding: .72rem .9rem; box-shadow: var(--sombra);
+  display: flex; flex-direction: column; gap: .3rem; font-size: .92rem;
+}
+.firma .sintoma { font-family: var(--mono); font-size: .86rem; font-weight: 700; color: var(--falla); }
+.firma .causa { font-weight: 650; }
+.firma .porque { font-size: .86rem; color: var(--suave); }
+
+ul.lista { margin: 0; padding-left: 1.1rem; display: flex; flex-direction: column; gap: .28rem; }
+ul.lista li { font-size: .92rem; }
+
+/* ------------------------------------------------------------ calculadora */
+.calc { display: flex; flex-direction: column; gap: .7rem; }
+.calc-campos { display: flex; flex-wrap: wrap; gap: .55rem; }
+.campo { display: flex; flex-direction: column; gap: .15rem; }
+.campo label {
+  font-family: var(--mono); font-size: .72rem; font-weight: 700;
+  letter-spacing: .04em; color: var(--suave);
+}
+.campo input {
+  width: 5.4rem; font: inherit; font-family: var(--mono);
+  font-variant-numeric: tabular-nums; font-size: .86rem; font-weight: 700;
+  text-align: right; padding: .22rem .35rem;
+  background: var(--campo-bg); color: var(--tinta);
+  border: 1px solid var(--marco); border-radius: 4px;
+}
+.calc-salida {
+  font-size: .95rem; padding: .7rem .85rem; border-radius: 6px;
+  background: var(--dc-bg); border: 1px solid var(--dc-borde); color: var(--dc-txt);
+  display: flex; flex-direction: column; gap: .25rem;
+}
+.calc-salida .grande {
+  font-family: var(--mono); font-variant-numeric: tabular-nums;
+  font-size: 1.3rem; font-weight: 700;
+}
+.calc-salida.mal { background: var(--falla-bg); border-color: var(--falla); color: var(--tinta); }
+.calc-salida.mal .grande { color: var(--falla); }
+
+#resumen {
+  width: 100%; min-height: 9rem; font-family: var(--mono); font-size: .8rem;
+  line-height: 1.5; padding: .7rem; border-radius: 6px; resize: vertical;
+  background: var(--campo-bg); color: var(--tinta); border: 1px solid var(--marco);
+}
+
+footer.pie {
+  border-top: 1px solid var(--marco); padding-top: 1.1rem;
+  font-size: .84rem; color: var(--suave);
+  display: flex; flex-direction: column; gap: .35rem;
+}
+
+@media (max-width: 620px) {
+  .pines { grid-template-columns: 1fr; }
+  .fila.der { flex-direction: row; }
+  .fila.der .etq { text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+</style>
+
+<div class="barra">
+  <div class="barra-in">
+    <span class="marca">Banco E.5</span>
+    <span class="pastilla" id="p-prog">0 / 0 medidos</span>
+    <span class="pastilla" id="p-mal">—</span>
+    <span class="espacio"></span>
+    <button id="b-reset">Borrar todo</button>
+  </div>
+</div>
+
+<div class="hoja">
+
+<header class="cabecera">
+  <span class="eyebrow">Ecualizador E.5 · tarjetas perforadas · T1 – T4</span>
+  <h1>Hoja de medidas interactiva</h1>
+  <p class="lede">Mete lo que lee el multímetro en cada pata y la hoja te dice qué está fuera de rango, qué
+    pines del mismo nodo no coinciden y qué falla explica el patrón. Todo en <strong>reposo</strong>: placa
+    alimentada, sin señal entrando. Se guarda en el navegador.</p>
+</header>
+
+<!-- ============================================================ CONDICIONES -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Antes de medir</span>
+    <h2>Condiciones de la ronda de DC</h2>
+  </div>
+  <div class="panel"><div class="panel-cuerpo">
+    <ul class="lista">
+      <li><strong>Alimentada</strong> con +5 V y +3,3 V. «Sin señal» no es «sin alimentación».</li>
+      <li><strong>Sin música ni DDS.</strong> Cable de J1 desconectado (o el celular en pausa).</li>
+      <li><strong>Multímetro en VDC</strong>, punta negra en <strong>GND de la placa</strong> — nunca en VREF,
+        que es referencia de señal y no retorno de potencia.</li>
+      <li><strong>Punta roja en la pata del integrado o del zócalo</strong>, no en el riel: medir en el riel
+        esconde las soldaduras frías, que es justo lo que buscas.</li>
+      <li><strong>La posición de las perillas da igual.</strong> Los extremos de RV2–RV4 están entre la banda y
+        VREF, ambos en 1,65 V, así que el cursor da 1,65 sin importar dónde esté; C9 y C19 bloquean el continuo
+        de RV1 y RV5.</li>
+    </ul>
+    <p class="nota-chip"><strong>Atajo de teclado:</strong> <span class="mono">Enter</span> salta al siguiente
+      campo, así puedes medir con una mano y teclear con la otra sin levantar la vista de la placa.</p>
+  </div></div>
+</section>
+
+<!-- ============================================================ DIAGNÓSTICO -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">En vivo</span>
+    <h2>Diagnóstico</h2>
+    <p>Se actualiza con cada valor que metes. Está ordenado por gravedad: resuelve lo de arriba primero, porque
+      una alimentación mala hace que todo lo demás mienta.</p>
+  </div>
+  <div id="diag"></div>
+</section>
+
+<!-- ============================================================ RIELES -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Empieza aquí</span>
+    <h2>Rieles y referencias</h2>
+    <p>Si algo de esto falla, no sigas: los 56 valores de los integrados cuelgan de estos seis.</p>
+  </div>
+  <div class="panel" data-grupo="rieles">
+    <div class="panel-titulo"><h3>Alimentación y referencia</h3><span class="cuenta"></span></div>
+    <div class="panel-cuerpo"><div class="medidas"></div></div>
+  </div>
+  <div class="aviso critico">
+    <strong>La pasada de VREF: unos 25 puntos, cinco minutos</strong>
+    <p>Cinco de las fallas de este montaje fueron «VREF se genera pero no llega». Mide 1,65 V en la pata de
+      <em>cada</em> consumidor, no en el riel: <span class="mono">T1</span> R6, C10, C12, R12, pines 1-2 de U1 ·
+      <span class="mono">T2</span> R16, C16, C21, pin 10 de U2, extremo VREF de RV2/RV3/RV4 ·
+      <span class="mono">T3</span> R27, R28, R29, C22, C23, C24, pines 10 y 12 de U4 ·
+      <span class="mono">T4</span> R34, R36, R38, R40 y el pin VREF del ESP32.</p>
+  </div>
+</section>
+
+<!-- ============================================================ LOS CHIPS -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Reposo · pata por pata</span>
+    <h2>Los cuatro LM324</h2>
+    <p>Pines dibujados como los ves en la placa: muesca arriba, pin 1 arriba-izquierda, bajando por la izquierda
+      hasta el 7 y subiendo por la derecha desde el 8. <strong>Dos pines con el mismo nombre de nodo son el mismo
+      cobre y tienen que leer idéntico</strong> — si no coinciden, falta ese puente.</p>
+    <div class="leyenda">
+      <span><b>1,65 V</b> casi todo</span>
+      <span><b>5,0 V</b> pin 4</span>
+      <span><b>0 V</b> pin 11</span>
+      <span><b>≈ 0 V</b> salidas de detector (normal, no se evalúa)</span>
+    </div>
+  </div>
+  <div id="chips" style="display:flex; flex-direction:column; gap:1.1rem;"></div>
+  <div class="aviso">
+    <strong>Las salidas de los detectores reposan en ≈ 0 V y eso es correcto</strong>
+    <p>U3 pin 1 (DO_G), U3 pin 8 (DO_M) y U4 pin 1 (DO_A) dan unos pocos milivoltios sin señal: el diodo queda
+      en inversa, el lazo del operacional está abierto y la salida se va a un riel. También es válido que se
+      queden ~0,6 V por encima de su DET_x. Por eso la hoja no los califica. Lo que debe dar 1,65 V son los
+      nodos <span class="mono">DET_x</span> y <span class="mono">ADC_x_RAW</span>.</p>
+  </div>
+</section>
+
+<!-- ============================================================ ARNESES -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Reposo</span>
+    <h2>Arneses entre tarjetas</h2>
+    <p>Medidos en el conector, por nombre de señal y no por posición. Como son el mismo nodo que una pata de
+      integrado, la hoja compara los dos y te avisa si el arnés está abierto.</p>
+  </div>
+  <div class="panel" data-grupo="arneses">
+    <div class="panel-titulo"><h3>JBUS · JAB · JBC · JB4 · JC4</h3><span class="cuenta"></span></div>
+    <div class="panel-cuerpo"><div class="medidas"></div></div>
+  </div>
+  <div class="aviso critico">
+    <strong>El puente provisional de JBC</strong>
+    <p>Para probar la T2 sin la T3 la guía pide unir JBC pin 2 (M_W) con pin 4 (M_INV).
+      <strong>Hay que quitarlo al integrar la T3</strong>, o la salida del inversor U4C queda en corto con el
+      cursor de medios.</p>
+  </div>
+</section>
+
+<!-- ============================================================ SALIDA -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Reposo · la excepción importante</span>
+    <h2>Salida de audio: aquí el continuo es 0 V</h2>
+    <p>C19 (10 µF) corta el continuo y R24 (47k) descarga lo que queda. Si <span class="mono">LINEA</span> te da
+      1,65 V, C19 está en corto o puenteado.</p>
+  </div>
+  <div class="panel" data-grupo="salida">
+    <div class="panel-titulo"><h3>De EQ_OUT al PAM8403</h3><span class="cuenta"></span></div>
+    <div class="panel-cuerpo"><div class="medidas"></div></div>
+  </div>
+  <div class="panel">
+    <div class="panel-titulo"><h3>PAM8403</h3><span class="sub">tres errores que dan silencio</span></div>
+    <div class="panel-cuerpo">
+      <ul class="lista">
+        <li><strong>Es un amplificador en puente (BTL):</strong> cada parlante va solo a L+/L− (o R+/R−),
+          <strong>flotando</strong>. Nunca unas los negativos entre sí ni a GND.</li>
+        <li><strong>Los parlantes WS-14595 vienen en un solo conector</strong> y el arnés puede traer los
+          negativos comunes de fábrica. Mide continuidad entre los dos cables negativos y sepáralos si están
+          unidos.</li>
+        <li><strong>J3 solo lleva una señal.</strong> Para que suenen los dos parlantes hay que puentear las
+          entradas L y R del módulo a <span class="mono">AMP_IN</span>.</li>
+      </ul>
+      <p class="nota-chip"><strong>Prueba del dedo:</strong> con el módulo alimentado, toca su pin de entrada. Un
+        zumbido de 60 Hz en los parlantes prueba que amplificador y parlantes están vivos, sin tocar nada más.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ CALCULADORA -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Herramienta</span>
+    <h2>Quién está empujando el sumador</h2>
+    <p>Cuando U2C se satura, el lazo queda abierto y <span class="mono">SUM_N</span> (pin 9 de U2) es un simple
+      divisor pasivo. Eso permite despejar cuánto vale la entrada culpable sin medirla.</p>
+  </div>
+  <div class="panel">
+    <div class="panel-titulo"><h3>Despeje de M_INV</h3><span class="sub">toma los valores que ya metiste arriba</span></div>
+    <div class="panel-cuerpo calc">
+      <div class="calc-campos">
+        <div class="campo"><label for="c-sum">SUM_N · U2-9</label><input id="c-sum" type="number" step="0.01" inputmode="decimal" placeholder="1,91"></div>
+        <div class="campo"><label for="c-eq">EQ_OUT · U2-8</label><input id="c-eq" type="number" step="0.01" inputmode="decimal" placeholder="0,08"></div>
+        <div class="campo"><label for="c-g">G_W · U3-3</label><input id="c-g" type="number" step="0.01" inputmode="decimal" placeholder="1,65"></div>
+        <div class="campo"><label for="c-a">A_W · U4-3</label><input id="c-a" type="number" step="0.01" inputmode="decimal" placeholder="1,65"></div>
+      </div>
+      <div class="calc-salida" id="c-out"><span>Mete al menos SUM_N y EQ_OUT.</span></div>
+      <p class="nota-chip"><span class="mono">M_INV = 3·SUM_N + 0,47·SUM_N − G_W − A_W − 0,47·EQ_OUT</span><br>
+        Sale de la ecuación del nodo con R19 = R20 = R21 = 47k y R22 = 100k. G_W y A_W son cursores con los dos
+        extremos en 1,65 V, así que están clavados ahí: si la cuenta no cuadra, el que se movió es M_INV, la
+        salida de U4C en la T3.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ SEÑAL -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Segunda ronda</span>
+    <h2>Prueba con señal</h2>
+    <p>Solo cuando el reposo esté limpio. Inyectar señal en una cadena saturada no te dice nada.</p>
+  </div>
+
+  <div class="panel">
+    <div class="panel-titulo"><h3>Ajustes del DDS</h3></div>
+    <div class="panel-cuerpo">
+      <div class="tabla-env"><table>
+        <thead><tr><th>Parámetro</th><th>Entrando por J1</th><th>Inyectando en un nodo interno</th></tr></thead>
+        <tbody>
+          <tr><td>Forma</td><td>seno</td><td>seno</td></tr>
+          <tr><td>Amplitud</td><td class="num">50 mVpp</td><td class="num">200 mVpp</td></tr>
+          <tr><td><strong>Offset</strong></td><td>da igual — C9 lo bloquea</td><td><strong class="mono">1,65 V obligatorio</strong></td></tr>
+          <tr><td>Carga</td><td colspan="2">Hi-Z si existe; si tu DDS no lo tiene, no importa: es solo calibración de pantalla</td></tr>
+          <tr><td>Masa</td><td colspan="2">pinza del DDS al GND de la placa</td></tr>
+          <tr><td>Plug</td><td colspan="2">puentea punta y anillo para mono (si no, el nivel en MIX baja de 0,667× a 0,5×)</td></tr>
+        </tbody>
+      </table></div>
+      <div class="aviso">
+        <strong>El offset en nodos internos no es opcional</strong>
+        <p>Están polarizados en VREF y el DDS es una fuente de baja impedancia: con offset 0 arrastras el nodo a
+          0 V y saturas el operacional que sigue. Vas a ver «no pasa señal» con el circuito perfectamente bien.</p>
+      </div>
+      <div class="aviso">
+        <strong>No le creas al display del generador</strong>
+        <p>Ajusta hasta leer <strong>200 mVpp medidos en PRE</strong> y de ahí todo es relación: la calibración
+          absoluta desaparece del problema. Empieza por la amplitud mínima y sube. El techo real de la cadena es
+          <strong>~0,11 V de pico en la entrada</strong> con las bandas al máximo; por encima recorta y vas a
+          creer que hay una falla.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-titulo"><h3>T1</h3><span class="sub">entrada por J1, RV1 al máximo</span></div>
+    <div class="panel-cuerpo"><div class="tabla-env"><table>
+      <thead><tr><th class="num">Frecuencia</th><th>Punto</th><th class="num">Esperado</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1 kHz</td><td class="mono">PRE</td><td class="num"><span class="v">3,2 × Vent</span></td><td>G = 1 + R7/R8 = 1 + 22k/10k</td></tr>
+        <tr><td class="num">100 Hz</td><td class="mono">GRAVES</td><td class="num"><span class="v">0,9–1,0 × PRE</span></td><td>pasa bajas, fc ≈ 232 Hz</td></tr>
+        <tr><td class="num">1 kHz</td><td class="mono">GRAVES</td><td class="num"><span class="v">≈ 0,05 × PRE</span></td><td>ya atenuado</td></tr>
+        <tr><td class="num">1 kHz</td><td class="mono">MED_HP</td><td class="num"><span class="v">≈ 1,0 × PRE</span></td><td>pasa altas, fc ≈ 409 Hz</td></tr>
+        <tr><td class="num">100 Hz</td><td class="mono">MED_HP</td><td class="num"><span class="v">≈ 0,06 × PRE</span></td><td>por debajo del corte</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-titulo"><h3>T2</h3><span class="sub">200 mVpp con offset 1,65 V en el nodo indicado</span></div>
+    <div class="panel-cuerpo">
+      <div class="tabla-env"><table>
+        <thead><tr><th>Inyectar en</th><th class="num">Frec.</th><th>Mirar</th><th class="num">Esperado</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">JAB-3 (MED_HP)</td><td class="num">1 kHz</td><td class="mono">MEDIOS</td><td class="num"><span class="v">≈ 1,0 ×</span></td></tr>
+          <tr><td class="mono">JAB-3 (MED_HP)</td><td class="num">8 kHz</td><td class="mono">MEDIOS</td><td class="num"><span class="v">≈ 0,08 ×</span></td></tr>
+          <tr><td class="mono">JAB-1 (PRE)</td><td class="num">8 kHz</td><td class="mono">AGUDOS</td><td class="num"><span class="v">0,9–1,0 ×</span></td></tr>
+          <tr><td class="mono">JAB-1 (PRE)</td><td class="num">1 kHz</td><td class="mono">AGUDOS</td><td class="num"><span class="v">≈ 0,06 ×</span></td></tr>
+          <tr><td>una sola banda, RV2–RV4 al 50 %</td><td class="num">—</td><td class="mono">EQ_OUT</td><td class="num"><span class="v">≈ 1 ×, invertida</span></td></tr>
+          <tr><td class="mono">JAB-1 (PRE)</td><td class="num">1 kHz</td><td class="mono">ADC_FFT_RAW</td><td class="num"><span class="v">≈ EQ_OUT</span></td></tr>
+          <tr><td class="mono">JAB-1 (PRE)</td><td class="num">8 kHz</td><td class="mono">ADC_FFT_RAW</td><td class="num"><span class="v">0,35–0,4 ×</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota-chip">EQ_OUT sale <strong>invertida</strong> respecto a VREF: el sumador es inversor
+        (100k/47k). Y <strong>RV5 debe variar AMP_IN sin alterar LINEA</strong>.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-titulo"><h3>T3</h3><span class="sub">detectores: medir con acoplo DC</span></div>
+    <div class="panel-cuerpo">
+      <div class="tabla-env"><table>
+        <thead><tr><th>Inyectar en</th><th class="num">Frec.</th><th>Mirar</th><th class="num">Esperado</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">JBC-2 (M_W)</td><td class="num">1 kHz</td><td class="mono">M_INV</td><td class="num"><span class="v">igual, 180° invertida</span></td></tr>
+          <tr><td class="mono">JBC-2 (M_W)</td><td class="num">1 kHz</td><td class="mono">ADC_M_RAW</td><td class="num"><span class="v">≈ 1,75 V</span></td></tr>
+          <tr><td class="mono">JBC-1 (G_W)</td><td class="num">100 Hz</td><td class="mono">ADC_G_RAW</td><td class="num"><span class="v">VREF + pico</span></td></tr>
+          <tr><td class="mono">JBC-3 (A_W)</td><td class="num">8 kHz</td><td class="mono">ADC_A_RAW</td><td class="num"><span class="v">VREF + pico</span></td></tr>
+        </tbody>
+      </table></div>
+      <p class="nota-chip">M_INV debe dar la misma amplitud invertida porque R17 = R18 = 47k. Cada
+        <span class="mono">ADC_x_RAW</span> sube a VREF + pico con rizado pequeño, y al quitar la señal cae hacia
+        1,65 V con τ = 220k × 100n = <strong>22 ms</strong>. En graves el rizado es mayor por la frecuencia baja.</p>
+    </div>
+  </div>
+
+  <div class="panel">
+    <div class="panel-titulo"><h3>T4</h3><span class="sub">atenuadores R33–R40: ADC = VREF + (RAW − VREF)/2</span></div>
+    <div class="panel-cuerpo"><div class="tabla-env"><table>
+      <thead><tr><th class="num">RAW aplicado</th><th class="num">Pin del ESP32</th><th>Caso</th></tr></thead>
+      <tbody>
+        <tr><td class="num">1,65 V</td><td class="num"><span class="v">1,65 V</span></td><td>reposo, sin señal</td></tr>
+        <tr><td class="num">3,00 V</td><td class="num"><span class="v">2,33 V</span></td><td>pico de banda alto</td></tr>
+        <tr><td class="num">0,00 V</td><td class="num"><span class="v">0,83 V</span></td><td>extremo inferior</td></tr>
+        <tr><td class="num">5,00 V</td><td class="num"><span class="v">3,33 V</span></td><td>saturación del LM324</td></tr>
+      </tbody>
+    </table></div></div>
+  </div>
+</section>
+
+<!-- ============================================================ FIRMAS -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Referencia</span>
+    <h2>Firmas de falla</h2>
+    <p>Lo que cada lectura rara significa en este circuito. Las cinco primeras salieron de fallas reales de este
+      montaje; el diagnóstico de arriba aplica estas mismas reglas automáticamente.</p>
+  </div>
+  <div class="firmas">
+    <div class="firma">
+      <span class="sintoma">Dos salidas en ~0,7 V con el seguidor de VREF en 1,65 V</span>
+      <span class="causa">El riel de VREF está cortado: se genera pero no se distribuye.</span>
+      <span class="porque">Los nodos polarizados con una resistencia hacia VREF (PRE_IN por R6, MH2 por R12)
+        quedan flotando y sus seguidores copian ese valor. El pin 1 lee bien porque el pin 2 se puentea con el 1
+        ahí mismo en el chip, aunque el bus esté huérfano.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Una entrada en 0,9–1,1 V y su salida pegada a un riel</span>
+      <span class="causa">Esa entrada está al aire. El multímetro es el que la está sosteniendo.</span>
+      <span class="porque">La corriente de polarización del LM324 (45–100 nA) por los 10 MΩ de entrada del tester
+        da justamente 0,5–1,1 V. Sin el tester el nodo deriva, el lazo no cierra y el operacional se satura.
+        Quita el tester y el número cambia: eso confirma que flota.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Dos pines del mismo nodo con lecturas distintas</span>
+      <span class="causa">Falta ese puente. Son el mismo cobre y es imposible que difieran.</span>
+      <span class="porque">Pasa con los seguidores, donde la salida se puentea con su entrada inversora
+        (U1 13-14 · U2 1-2, 6-7, 13-14 · U3 2-5, 6-7, 9-12, 13-14 · U4 2-5, 6-7, 10-12, 13-14). Mientras falte,
+        esa esquina del circuito no da números estables: suelda primero y vuelve a medir.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Pin 11 (GND) en 0,87 V, una caída de diodo por encima de otro pin que da ≈ 0</span>
+      <span class="causa">El cable de GND entró un agujero corrido. El chip se aterriza por el diodo parásito de
+        una pata de entrada.</span>
+      <span class="porque">Con el V− flotando, el rango válido del chip se desplaza y <em>todas</em> las patas dan
+        valores sin sentido: entradas por debajo del V− efectivo provocan inversión de fase y salidas enclavadas.
+        No persigas los síntomas: arregla el pin 11 y vuelve a medir todo.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">EQ_OUT en un riel y SUM_N (pin 9) lejos de 1,65 V</span>
+      <span class="causa">Una de las tres entradas del sumador está siendo empujada por un operacional saturado
+        aguas arriba, casi siempre M_INV desde la T3.</span>
+      <span class="porque">Con el lazo abierto SUM_N es un divisor pasivo y puedes despejar al culpable con la
+        calculadora de más arriba.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Salida de un detector (DO_G, DO_M, DO_A) en ≈ 0 V</span>
+      <span class="causa">Normal. No es falla.</span>
+      <span class="porque">Sin señal el diodo queda en inversa y el lazo abierto; el estado estable es la salida
+        en un riel. Los nodos que deben dar 1,65 V son DET_x y ADC_x_RAW.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Todas las salidas pegadas a un riel</span>
+      <span class="causa">No hay VREF, o R2/R3 o U1A están mal.</span>
+      <span class="porque">Sin referencia de 1,65 V ningún operacional de alimentación simple tiene dónde
+        reposar.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Zumbido de 60 Hz montado sobre la señal</span>
+      <span class="causa">Pinza de masa olvidada, o puesta en VREF en vez de GND.</span>
+      <span class="porque">VREF es referencia de señal, no retorno de potencia. Nunca lo uses como masa de sonda
+        ni lo conectes a la regleta de GND.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Oscilación de alta frecuencia en las salidas</span>
+      <span class="causa">El condensador de desacople de 100 nF quedó lejos de los pines 4 y 11.</span>
+      <span class="porque">Cada LM324 lo lleva <strong>directamente</strong> entre sus pines de alimentación:
+        C4 en U1, C5 en U2, C6 y C7 en U3/U4.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">El PAM8403 calienta y zumba</span>
+      <span class="causa">C3 (470 µF) invertido, o los negativos de los parlantes unidos entre sí.</span>
+      <span class="porque">La salida es en puente: unir los negativos cortocircuita L− con R−.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Hundimientos en los cruces de 409 Hz y 2,3 kHz</span>
+      <span class="causa">Los medios llegan al sumador sin invertir.</span>
+      <span class="porque">O quedó puesto el puente provisional JBC 2-4, o U4C no funciona como inversor de
+        ganancia −1 (R17 = R18 = 47k). Es la falla que motivó el rediseño de la Fase 1.</span>
+    </div>
+    <div class="firma">
+      <span class="sintoma">Decenas de mA en el riel de 5 V</span>
+      <span class="causa">Hay un corto sin encontrar.</span>
+      <span class="porque">Una tarjeta analógica con su LM324 y el divisor de VREF consume 1–2 mA. Si la fuente
+        marca mucho más, no sigas midiendo señales.</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ HISTORIAL -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Este montaje</span>
+    <h2>Fallas encontradas, todas de la misma familia</h2>
+    <p>Cinco conexiones de un solo punto. Ninguna era un componente malo ni un error de diseño: todas eran cobre
+      que no llegó a donde debía.</p>
+  </div>
+  <div class="panel"><div class="tabla-env"><table>
+    <thead><tr><th>Tarjeta</th><th>Falla</th><th>Cómo se vio</th><th>Efecto</th></tr></thead>
+    <tbody>
+      <tr><td class="mono">T1</td><td>riel de VREF cortado tras el pin 1 de U1</td><td>PRE y MED_HP en 0,7 V con el pin 1 en 1,65</td><td>preamp y medios sin polarizar</td></tr>
+      <tr><td class="mono">T2</td><td>pin 10 de U2C sin conexión a VREF</td><td>pin 10 en 0,90 V, EQ_OUT en 3,76 V</td><td><strong>silencio total</strong></td></tr>
+      <tr><td class="mono">T2</td><td>falta el puente 13–14 de U2D</td><td>mismo nodo leyendo 1,06 y 0,062 V</td><td>espectro de la pantalla</td></tr>
+      <tr><td class="mono">T3</td><td>cable de GND en el pin 12 en vez del 11</td><td>pin 11 en 0,87 V, pin 12 en 0,05 V</td><td>U4 completo fuera de rango</td></tr>
+      <tr><td class="mono">T3</td><td>VREF sin llegar a los pines 10 y 12 de U4</td><td>mismo nodo leyendo 3,66 y 0,05 V</td><td>M_INV saturado, mata EQ_OUT en T2</td></tr>
+    </tbody>
+  </table></div></div>
+  <div class="aviso">
+    <strong>La lección operativa</strong>
+    <p>Las cinco las habría cazado una pasada sistemática de 1,65 V por cada pata consumidora de VREF, antes de
+      conectar nada. Unos 25 puntos, cinco minutos — contra varios días de depuración por síntoma.</p>
+  </div>
+</section>
+
+<!-- ============================================================ RESUMEN -->
+<section>
+  <div class="sec-cabeza">
+    <span class="eyebrow">Para compartir</span>
+    <h2>Resumen de la sesión</h2>
+    <p>Texto plano con todo lo que está fuera de rango, listo para pegar.</p>
+  </div>
+  <div class="panel"><div class="panel-cuerpo">
+    <textarea id="resumen" readonly></textarea>
+    <div style="display:flex; gap:.5rem; flex-wrap:wrap;">
+      <button id="b-copiar" class="primario">Copiar al portapapeles</button>
+      <span class="nota-chip" id="copia-estado"></span>
+    </div>
+  </div></div>
+</section>
+
+<footer class="pie">
+  <p><strong>Fuentes.</strong> Netlist y topología: <span class="mono">herramientas/circuito.py</span>.
+    Procedimiento por tarjeta: <span class="mono">guia-pruebas-tarjetas.pdf</span> (de
+    <span class="mono">herramientas/generar_guia_pruebas.py</span>). Valores de referencia:
+    <span class="mono">validacion/resultados-simulacion.md</span>. Hoja impresa del bloque VREF:
+    <span class="mono">medidas-vref-T1.svg</span>.</p>
+  <p>Las lecturas se guardan solo en este navegador. «Borrar todo» las elimina.</p>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+/* ===================================================================== datos
+   tipo: out | in+ | in- | pwr | gnd
+   net: nombre GLOBAL del nodo. Dos puntos con el mismo net son el mismo cobre
+   en todo el equipo, aquí y en los arneses: la hoja exige que coincidan.
+   evaluar:false -> se registra pero no se califica (salidas de detector).      */
+
+const TOL = { v165: 0.08, pwr: 0.25, v33: 0.15, gnd: 0.03, cero: 0.10 };
+const RIEL_ALTO = 3.30;   // techo típico de salida del LM324 con +5 V
+const RIEL_BAJO = 0.35;
+
+const CHIPS = [
+  { id: "U1", tarjeta: "T1", sub: "seguidor VREF · preamp · graves · pasa-altas de medios",
+    nota: "Mismo nodo: <span class='mono'>1 = 2</span> (VREF) · <span class='mono'>8 = 9</span> (GRAVES) · <span class='mono'>13 = 14</span> (MED_HP). El pin 6 <em>no</em> es el mismo nodo que el 7: R7 está en medio, pero C10 bloquea el continuo y no circula corriente, así que <strong>pin 7 = pin 6 = pin 5</strong> siempre. La ganancia de 3,2 solo existe en alterna.",
+    pins: [
+      { n:1,  net:"VREF",   rol:"sal. A", tipo:"out", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:2,  net:"VREF",   rol:"−A",     tipo:"in-", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:3,  net:"VDIV",   rol:"+A",     tipo:"in+", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:4,  net:"+5V",    rol:"alim",   tipo:"pwr", exp:5.00, tol:TOL.pwr },
+      { n:5,  net:"PRE_IN", rol:"+B",     tipo:"in+", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:6,  net:"PRE_FB", rol:"−B",     tipo:"in-", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:7,  net:"PRE",    rol:"sal. B", tipo:"out", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:8,  net:"GRAVES", rol:"sal. C", tipo:"out", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:9,  net:"GRAVES", rol:"−C",     tipo:"in-", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:10, net:"LB2",    rol:"+C",     tipo:"in+", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:11, net:"GND",    rol:"alim",   tipo:"gnd", exp:0.00, tol:TOL.gnd },
+      { n:12, net:"MH2",    rol:"+D",     tipo:"in+", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:13, net:"MED_HP", rol:"−D",     tipo:"in-", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:14, net:"MED_HP", rol:"sal. D", tipo:"out", u:"D", exp:1.65, tol:TOL.v165 },
+    ] },
+  { id: "U2", tarjeta: "T2", sub: "medios · agudos · sumador · antialiasing",
+    nota: "Mismo nodo: <span class='mono'>1 = 2</span> (MEDIOS) · <span class='mono'>6 = 7</span> (AGUDOS) · <span class='mono'>13 = 14</span> (ADC_FFT_RAW). <strong>El pin 8 (EQ_OUT) decide si suena:</strong> si está pegado a un riel, no sale alterna por C19 y el amplificador recibe silencio. AH2 (pin 5) se polariza <em>solo</em> por R16 hacia VREF, porque C17 y C18 bloquean el continuo.",
+    pins: [
+      { n:1,  net:"MEDIOS",       rol:"sal. A", tipo:"out", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:2,  net:"MEDIOS",       rol:"−A",     tipo:"in-", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:3,  net:"ML2",          rol:"+A",     tipo:"in+", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:4,  net:"+5V",          rol:"alim",   tipo:"pwr", exp:5.00, tol:TOL.pwr },
+      { n:5,  net:"AH2",          rol:"+B",     tipo:"in+", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:6,  net:"AGUDOS",       rol:"−B",     tipo:"in-", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:7,  net:"AGUDOS",       rol:"sal. B", tipo:"out", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:8,  net:"EQ_OUT",       rol:"sal. C", tipo:"out", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:9,  net:"SUM_N",        rol:"−C",     tipo:"in-", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:10, net:"VREF",         rol:"+C",     tipo:"in+", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:11, net:"GND",          rol:"alim",   tipo:"gnd", exp:0.00, tol:TOL.gnd },
+      { n:12, net:"AA2",          rol:"+D",     tipo:"in+", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:13, net:"ADC_FFT_RAW",  rol:"−D",     tipo:"in-", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:14, net:"ADC_FFT_RAW",  rol:"sal. D", tipo:"out", u:"D", exp:1.65, tol:TOL.v165 },
+    ] },
+  { id: "U3", tarjeta: "T3", sub: "detectores de pico de graves y medios, con sus seguidores",
+    nota: "Mismo nodo: <span class='mono'>2 = 5</span> (DET_G) · <span class='mono'>6 = 7</span> · <span class='mono'>9 = 12</span> (DET_M) · <span class='mono'>13 = 14</span>. Los nodos DET cuelgan de VREF por R27/R28 de 220k: si los cuatro dan 1,65 V, el riel de VREF de la T3 está vivo.",
+    pins: [
+      { n:1,  net:"DO_G",       rol:"sal. A", tipo:"out", u:"A", exp:0.00, tol:1.0, evaluar:false, etiqueta:"≈0" },
+      { n:2,  net:"DET_G",      rol:"−A",     tipo:"in-", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:3,  net:"G_W",        rol:"+A",     tipo:"in+", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:4,  net:"+5V",        rol:"alim",   tipo:"pwr", exp:5.00, tol:TOL.pwr },
+      { n:5,  net:"DET_G",      rol:"+B",     tipo:"in+", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:6,  net:"ADC_G_RAW",  rol:"−B",     tipo:"in-", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:7,  net:"ADC_G_RAW",  rol:"sal. B", tipo:"out", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:8,  net:"DO_M",       rol:"sal. C", tipo:"out", u:"C", exp:0.00, tol:1.0, evaluar:false, etiqueta:"≈0" },
+      { n:9,  net:"DET_M",      rol:"−C",     tipo:"in-", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:10, net:"M_W",        rol:"+C",     tipo:"in+", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:11, net:"GND",        rol:"alim",   tipo:"gnd", exp:0.00, tol:TOL.gnd },
+      { n:12, net:"DET_M",      rol:"+D",     tipo:"in+", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:13, net:"ADC_M_RAW",  rol:"−D",     tipo:"in-", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:14, net:"ADC_M_RAW",  rol:"sal. D", tipo:"out", u:"D", exp:1.65, tol:TOL.v165 },
+    ] },
+  { id: "U4", tarjeta: "T3", sub: "detector de agudos · inversor de medios · seguidor de reserva",
+    nota: "Mismo nodo: <span class='mono'>2 = 5</span> (DET_A) · <span class='mono'>6 = 7</span> · <span class='mono'>10 = 12</span> (VREF, ojo con este) · <span class='mono'>13 = 14</span>. <strong>El pin 8 (M_INV) viaja a la T2 y entra al sumador por R20 de 47k:</strong> si U4C se satura, empuja SUM_N y mata EQ_OUT en la otra tarjeta.",
+    pins: [
+      { n:1,  net:"DO_A",       rol:"sal. A", tipo:"out", u:"A", exp:0.00, tol:1.0, evaluar:false, etiqueta:"≈0" },
+      { n:2,  net:"DET_A",      rol:"−A",     tipo:"in-", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:3,  net:"A_W",        rol:"+A",     tipo:"in+", u:"A", exp:1.65, tol:TOL.v165 },
+      { n:4,  net:"+5V",        rol:"alim",   tipo:"pwr", exp:5.00, tol:TOL.pwr },
+      { n:5,  net:"DET_A",      rol:"+B",     tipo:"in+", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:6,  net:"ADC_A_RAW",  rol:"−B",     tipo:"in-", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:7,  net:"ADC_A_RAW",  rol:"sal. B", tipo:"out", u:"B", exp:1.65, tol:TOL.v165 },
+      { n:8,  net:"M_INV",      rol:"sal. C", tipo:"out", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:9,  net:"INV_N",      rol:"−C",     tipo:"in-", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:10, net:"VREF",       rol:"+C",     tipo:"in+", u:"C", exp:1.65, tol:TOL.v165 },
+      { n:11, net:"GND",        rol:"alim",   tipo:"gnd", exp:0.00, tol:TOL.gnd },
+      { n:12, net:"VREF",       rol:"+D",     tipo:"in+", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:13, net:"U4D_OUT",    rol:"−D",     tipo:"in-", u:"D", exp:1.65, tol:TOL.v165 },
+      { n:14, net:"U4D_OUT",    rol:"sal. D", tipo:"out", u:"D", exp:1.65, tol:TOL.v165 },
+    ] },
+];
+
+const RIELES = [
+  { id:"riel-5v",   net:"+5V",     etq:"+5V",      donde:"J6 / JBUS-1", exp:5.00, tol:TOL.pwr },
+  { id:"riel-gnd",  net:"GND",     etq:"GND",      donde:"JBUS-2 / bus", exp:0.00, tol:TOL.gnd },
+  { id:"riel-3v3",  net:"+3V3",    etq:"+3V3",     donde:"JBUS-3, solo a T1", exp:3.30, tol:TOL.v33 },
+  { id:"riel-3v3a", net:"+3.3VA",  etq:"+3.3VA",   donde:"T1, tras R1 de 10 Ω", exp:3.30, tol:TOL.v33 },
+  { id:"riel-vdiv", net:"VDIV",    etq:"VDIV",     donde:"T1, unión R2/R3", exp:1.65, tol:TOL.v165 },
+  { id:"riel-vref", net:"VREF",    etq:"VREF",     donde:"pin 1 de U1 / JBUS-4", exp:1.65, tol:TOL.v165 },
+];
+
+const ARNESES = [
+  { id:"jbus1", net:"+5V",          etq:"JBUS-1 +5V",          donde:"T4 → T1/T2/T3", exp:5.00, tol:TOL.pwr },
+  { id:"jbus2", net:"GND",          etq:"JBUS-2 GND",          donde:"T4 → T1/T2/T3", exp:0.00, tol:TOL.gnd },
+  { id:"jbus3", net:"+3V3",         etq:"JBUS-3 +3V3",         donde:"T4 → T1", exp:3.30, tol:TOL.v33 },
+  { id:"jbus4", net:"VREF",         etq:"JBUS-4 VREF",         donde:"T1 → T2/T3/T4", exp:1.65, tol:TOL.v165 },
+  { id:"jab1",  net:"PRE",          etq:"JAB-1 PRE",           donde:"T1 → T2", exp:1.65, tol:TOL.v165 },
+  { id:"jab2",  net:"GRAVES",       etq:"JAB-2 GRAVES",        donde:"T1 → T2", exp:1.65, tol:TOL.v165 },
+  { id:"jab3",  net:"MED_HP",       etq:"JAB-3 MED_HP",        donde:"T1 → T2", exp:1.65, tol:TOL.v165 },
+  { id:"jab4",  net:"GND",          etq:"JAB-4 GND",           donde:"masa acompañante", exp:0.00, tol:TOL.gnd },
+  { id:"jbc1",  net:"G_W",          etq:"JBC-1 G_W",           donde:"T2 → T3", exp:1.65, tol:TOL.v165 },
+  { id:"jbc2",  net:"M_W",          etq:"JBC-2 M_W",           donde:"T2 → T3", exp:1.65, tol:TOL.v165 },
+  { id:"jbc3",  net:"A_W",          etq:"JBC-3 A_W",           donde:"T2 → T3", exp:1.65, tol:TOL.v165 },
+  { id:"jbc4",  net:"M_INV",        etq:"JBC-4 M_INV",         donde:"T3 → T2", exp:1.65, tol:TOL.v165 },
+  { id:"jbc5",  net:"GND",          etq:"JBC-5 GND",           donde:"masa acompañante", exp:0.00, tol:TOL.gnd },
+  { id:"jb41",  net:"ADC_FFT_RAW",  etq:"JB4-1 ADC_FFT_RAW",   donde:"T2 → T4", exp:1.65, tol:TOL.v165 },
+  { id:"jc41",  net:"ADC_G_RAW",    etq:"JC4-1 ADC_G_RAW",     donde:"T3 → T4", exp:1.65, tol:TOL.v165 },
+  { id:"jc42",  net:"ADC_M_RAW",    etq:"JC4-2 ADC_M_RAW",     donde:"T3 → T4", exp:1.65, tol:TOL.v165 },
+  { id:"jc43",  net:"ADC_A_RAW",    etq:"JC4-3 ADC_A_RAW",     donde:"T3 → T4", exp:1.65, tol:TOL.v165 },
+];
+
+const SALIDA = [
+  { id:"sal-eq",     net:"EQ_OUT", etq:"EQ_OUT",  donde:"salida del sumador, U2 pin 8", exp:1.65, tol:TOL.v165 },
+  { id:"sal-outac",  net:"OUT_AC", etq:"OUT_AC",  donde:"después de C19 (10 µF)",       exp:0.00, tol:TOL.cero },
+  { id:"sal-linea",  net:"LINEA",  etq:"LINEA",   donde:"tras R23 · jack J2 · RV5",     exp:0.00, tol:TOL.cero },
+  { id:"sal-ampin",  net:"AMP_IN", etq:"AMP_IN",  donde:"cursor de RV5 · J3-3",         exp:0.00, tol:TOL.cero },
+];
+
+/* ============================================================ estado y utils */
+
+const CLAVE = "ecualizador-e5-banco-v2";
+let datos = {};
+try { datos = JSON.parse(localStorage.getItem(CLAVE) || "{}") || {}; } catch (e) { datos = {}; }
+
+function guardar() {
+  try { localStorage.setItem(CLAVE, JSON.stringify(datos)); } catch (e) { /* sin almacenamiento */ }
+}
+const fmt = (v) => (typeof v === "number" ? v.toFixed(2).replace(".", ",") : "—");
+const esNum = (v) => typeof v === "number" && isFinite(v);
+
+/* Índice plano de todos los puntos medibles, con su net global. */
+const PUNTOS = [];
+CHIPS.forEach((c) => c.pins.forEach((p) => PUNTOS.push({
+  clave: c.id + "-" + p.n, ref: c.id + " pin " + p.n, grupo: c.id,
+  net: p.net, exp: p.exp, tol: p.tol, tipo: p.tipo, u: p.u,
+  evaluar: p.evaluar !== false, chip: c,
+})));
+[["rieles", RIELES], ["arneses", ARNESES], ["salida", SALIDA]].forEach(([g, lista]) =>
+  lista.forEach((r) => PUNTOS.push({
+    clave: r.id, ref: r.etq, grupo: g, net: r.net,
+    exp: r.exp, tol: r.tol, tipo: "nodo", evaluar: true,
+  })));
+
+const porClave = {};
+PUNTOS.forEach((p) => { porClave[p.clave] = p; });
+
+const val = (clave) => (esNum(datos[clave]) ? datos[clave] : null);
+const fuera = (p) => {
+  const v = val(p.clave);
+  return v !== null && p.evaluar && Math.abs(v - p.exp) > p.tol;
+};
+
+/* ============================================================== construcción */
+
+function filaHTML(o) {
+  const esperado = o.etiqueta || fmt(o.exp);
+  const num = o.n != null ? `<span class="n">${o.n}</span>` : "";
+  const etq = o.n != null
+    ? `<span class="etq">${o.net} <em>${o.rol}</em></span>`
+    : `<span class="etq">${o.etq} <em>${o.donde}</em></span>`;
+  return `<label class="fila${o.der ? " der" : ""}" data-clave="${o.clave}">
+      ${num}${etq}
+      <span class="esp">${esperado}</span>
+      <input type="number" step="0.01" inputmode="decimal" placeholder="V"
+             aria-label="Medido en ${o.n != null ? "pin " + o.n + ", " + o.net : o.etq}">
+    </label>`;
+}
+
+/* chips: pin 1..7 a la izquierda, 14..8 a la derecha (muesca arriba) */
+const contChips = document.getElementById("chips");
+contChips.innerHTML = CHIPS.map((c) => {
+  const porN = {};
+  c.pins.forEach((p) => { porN[p.n] = p; });
+  let filas = "";
+  for (let i = 0; i < 7; i++) {
+    const izq = porN[i + 1], der = porN[14 - i];
+    filas += filaHTML(Object.assign({ clave: c.id + "-" + izq.n }, izq));
+    filas += filaHTML(Object.assign({ clave: c.id + "-" + der.n, der: true }, der));
+  }
+  return `<div class="panel" data-grupo="${c.id}">
+      <div class="panel-titulo">
+        <h3>${c.id} · ${c.tarjeta}</h3><span class="sub">${c.sub}</span>
+        <span class="cuenta"></span>
+      </div>
+      <div class="panel-cuerpo">
+        <div class="pines">${filas}</div>
+        <p class="nota-chip">${c.nota}</p>
+      </div>
+    </div>`;
+}).join("");
+
+function pintarLista(grupo, lista) {
+  const cont = document.querySelector(`[data-grupo="${grupo}"] .medidas`);
+  cont.innerHTML = lista.map((r) => filaHTML(Object.assign({ clave: r.id }, r))).join("");
+}
+pintarLista("rieles", RIELES);
+pintarLista("arneses", ARNESES);
+pintarLista("salida", SALIDA);
+
+/* ================================================================== entradas */
+
+const entradas = Array.from(document.querySelectorAll(".fila input"));
+entradas.forEach((inp, i) => {
+  const clave = inp.closest(".fila").dataset.clave;
+  if (esNum(datos[clave])) inp.value = datos[clave];
+  inp.addEventListener("input", () => {
+    const v = parseFloat(inp.value.replace(",", "."));
+    if (inp.value.trim() === "" || !isFinite(v)) delete datos[clave];
+    else datos[clave] = v;
+    guardar();
+    refrescar();
+  });
+  inp.addEventListener("keydown", (ev) => {
+    if (ev.key === "Enter") {
+      ev.preventDefault();
+      const sig = entradas[i + 1];
+      if (sig) { sig.focus(); sig.select(); }
+    }
+  });
+});
+
+/* =============================================================== diagnóstico */
+
+function nivelRiel(v) {
+  if (v > RIEL_ALTO) return "arriba";
+  if (v < RIEL_BAJO) return "abajo";
+  return null;
+}
+
+function hallazgos() {
+  const H = [];
+  const push = (clase, titulo, accion, porque) => H.push({ clase, titulo, accion, porque });
+
+  /* --- 1. alimentación de cada chip: manda sobre todo lo demás */
+  CHIPS.forEach((c) => {
+    const g = val(c.id + "-11"), p4 = val(c.id + "-4");
+    if (g !== null && Math.abs(g) > TOL.gnd) {
+      /* ¿hay otra pata de este chip en ≈0? firma del agujero corrido */
+      const cero = c.pins.filter((p) => p.n !== 11 && p.tipo !== "gnd")
+        .map((p) => ({ p, v: val(c.id + "-" + p.n) }))
+        .filter((x) => x.v !== null && Math.abs(x.v) < 0.15 && x.p.evaluar !== false);
+      const pista = cero.length
+        ? ` El pin ${cero[0].p.n} (${cero[0].p.net}) lee ${fmt(cero[0].v)} V: el cable de GND probablemente entró un agujero corrido y cayó ahí.`
+        : "";
+      push("critico",
+        `${c.id} pin 11 no está en masa: lee <span class="mono">${fmt(g)} V</span>.`,
+        `Resuelve esto antes de interpretar cualquier otra pata de ${c.id}. Continuidad del pin 11 al bus de GND con la fuente apagada y el chip fuera del zócalo.`,
+        `Con el V− flotando el rango válido del chip se desplaza y todas sus patas dan valores sin sentido; una entrada por debajo del V− efectivo provoca inversión de fase y salidas enclavadas.${pista}`);
+    }
+    if (p4 !== null && Math.abs(p4 - 5) > TOL.pwr) {
+      push("critico",
+        `${c.id} pin 4 no tiene +5 V en la pata: lee <span class="mono">${fmt(p4)} V</span>.`,
+        "Soldadura fría de alimentación. Mide en la pata, no en el riel, y resuelda.",
+        "Un LM324 mal alimentado no reposa en ningún valor útil.");
+    }
+  });
+
+  /* --- 2. nodos globales partidos (incluye arneses abiertos) */
+  const porNet = {};
+  PUNTOS.forEach((p) => {
+    const v = val(p.clave);
+    if (v === null || !p.evaluar) return;
+    (porNet[p.net] = porNet[p.net] || []).push({ ref: p.ref, v });
+  });
+  Object.keys(porNet).forEach((net) => {
+    const pts = porNet[net];
+    if (pts.length < 2) return;
+    const tolNet = (net === "+5V" || net === "+3V3" || net === "GND") ? 0.15 : 0.05;
+    const vs = pts.map((x) => x.v);
+    const lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs);
+    if (hi - lo > tolNet) {
+      const det = pts.map((x) => `${x.ref} = ${fmt(x.v)} V`).join(" · ");
+      push("critico",
+        `El nodo <span class="mono">${net}</span> está partido: ${det}.`,
+        `Son el mismo cobre. Con la fuente apagada, continuidad entre esos puntos; suelda el enlace que falte.`,
+        net === "VREF"
+          ? "Es la falla que ya apareció cinco veces en este montaje: VREF se genera pero no llega. Mide en la pata de cada consumidor, nunca en el riel."
+          : "Dos puntos del mismo nodo no pueden leer distinto si están conectados.");
+    }
+  });
+
+  /* --- 3. salidas saturadas, con el dedo apuntando a su propia entrada + */
+  CHIPS.forEach((c) => {
+    c.pins.filter((p) => p.tipo === "out" && p.evaluar !== false).forEach((p) => {
+      const v = val(c.id + "-" + p.n);
+      if (v === null) return;
+      const lado = nivelRiel(v);
+      if (!lado) return;
+      const mas = c.pins.find((q) => q.tipo === "in+" && q.u === p.u);
+      const vm = mas ? val(c.id + "-" + mas.n) : null;
+      let acción;
+      if (mas && vm !== null && Math.abs(vm - 1.65) > TOL.v165) {
+        acción = `Su entrada + (pin ${mas.n}, ${mas.net}) lee ${fmt(vm)} V en vez de 1,65: ahí está la causa, no en la salida.`;
+      } else if (mas && vm === null) {
+        acción = `Mide su entrada + (pin ${mas.n}, ${mas.net}): si no da 1,65 V, ahí está la causa.`;
+      } else {
+        acción = "Su entrada + está bien, así que revisa la realimentación de esa unidad y los puentes del seguidor.";
+      }
+      push("aviso",
+        `${c.id} pin ${p.n} (<span class="mono">${p.net}</span>) está saturado ${lado}: ${fmt(v)} V.`,
+        acción,
+        "Una salida contra un riel significa lazo abierto o entrada fuera de rango; el operacional no es el culpable.");
+    });
+  });
+
+  /* --- 4. entradas al aire sostenidas por el multímetro */
+  PUNTOS.filter((p) => (p.tipo === "in+" || p.tipo === "in-") && p.exp === 1.65).forEach((p) => {
+    const v = val(p.clave);
+    if (v === null) return;
+    if (v > 0.35 && v < 1.35) {
+      push("aviso",
+        `${p.ref} (<span class="mono">${p.net}</span>) lee ${fmt(v)} V: firma de entrada al aire.`,
+        "Quita el multímetro y vuelve a medir: si el número cambia, el nodo flota. Luego busca el enlace que falta hacia su resistencia de polarización.",
+        "La corriente de polarización del LM324 (45–100 nA) por los 10 MΩ de entrada del tester da justamente 0,5–1,1 V. El tester es el que sostiene el nodo.");
+    }
+  });
+
+  /* --- 5. el sumador: despeje de la entrada culpable */
+  const s = val("U2-9"), e = val("U2-8");
+  if (s !== null && e !== null && Math.abs(s - 1.65) > TOL.v165) {
+    const g = val("U3-3") !== null ? val("U3-3") : 1.65;
+    const a = val("U4-3") !== null ? val("U4-3") : 1.65;
+    const m = 3 * s + 0.47 * s - g - a - 0.47 * e;
+    const med = val("U4-8");
+    /* el despeje arrastra la tolerancia de las cuatro resistencias y la posición
+       de los cursores; si ambos valores están contra el riel, es la misma falla */
+    const coincide = med !== null &&
+      (Math.abs(med - m) < 0.6 || (med > RIEL_ALTO && m > RIEL_ALTO) || (med < RIEL_BAJO && m < RIEL_BAJO));
+    push("aviso",
+      `SUM_N está en ${fmt(s)} V con EQ_OUT en ${fmt(e)} V: el lazo del sumador está abierto y alguien lo empuja.`,
+      `Despejando el nodo, la entrada culpable vale <strong>${fmt(m)} V</strong>. ${
+        coincide
+          ? `Coincide con el M_INV medido (${fmt(med)} V): la falla está en U4C, en la T3.`
+          : med !== null
+            ? `El M_INV medido es ${fmt(med)} V, así que no cuadra: revisa también G_W, A_W y las tres resistencias de 47k.`
+            : "Mide M_INV (U4 pin 8) y compara."
+      }`,
+      "Con U2C saturado, SUM_N es un divisor pasivo de tres 47k contra 100k. G_W y A_W son cursores con los dos extremos en 1,65 V, así que están clavados ahí: el que se mueve es M_INV.");
+  }
+
+  /* --- 6. la salida de audio en continuo */
+  const linea = val("sal-linea");
+  if (linea !== null && Math.abs(linea - 1.65) < 0.15) {
+    push("aviso",
+      `LINEA lee ${fmt(linea)} V, es decir que el continuo de EQ_OUT está pasando.`,
+      "C19 (10 µF) está en corto o puenteado. Revísalo: debería bloquear el continuo y dejar LINEA en 0 V.",
+      "R24 de 47k descarga ese nodo a masa, así que en reposo tiene que estar en 0 V.");
+  }
+
+  return H;
+}
+
+/* ================================================================== refresco */
+
+const elDiag = document.getElementById("diag");
+const elProg = document.getElementById("p-prog");
+const elMal = document.getElementById("p-mal");
+const elResumen = document.getElementById("resumen");
+
+function refrescar() {
+  /* estado de cada fila */
+  document.querySelectorAll(".fila").forEach((f) => {
+    const p = porClave[f.dataset.clave];
+    const v = val(f.dataset.clave);
+    f.classList.remove("ok", "mal", "info", "alim");
+    if (v === null) { if (p.tipo === "pwr" || p.tipo === "gnd") f.classList.add("alim"); return; }
+    if (!p.evaluar) f.classList.add("info");
+    else f.classList.add(Math.abs(v - p.exp) > p.tol ? "mal" : "ok");
+  });
+
+  /* contadores por panel */
+  document.querySelectorAll("[data-grupo]").forEach((panel) => {
+    const g = panel.dataset.grupo;
+    const mios = PUNTOS.filter((p) => p.grupo === g);
+    const hechos = mios.filter((p) => val(p.clave) !== null).length;
+    const malos = mios.filter(fuera).length;
+    const c = panel.querySelector(".cuenta");
+    if (c) c.textContent = `${hechos}/${mios.length}` + (malos ? ` · ${malos} fuera` : "");
+  });
+
+  /* barra */
+  const hechos = PUNTOS.filter((p) => val(p.clave) !== null).length;
+  const malos = PUNTOS.filter(fuera).length;
+  elProg.textContent = `${hechos} / ${PUNTOS.length} medidos`;
+  elMal.textContent = malos ? `${malos} fuera de rango` : (hechos ? "todo en rango" : "—");
+  elMal.className = "pastilla" + (malos ? " mal" : hechos ? " bien" : "");
+
+  /* diagnóstico */
+  const H = hallazgos();
+  if (!H.length) {
+    elDiag.innerHTML = hechos
+      ? `<div class="hallazgo todo-ok"><span class="titulo">Nada que reportar con lo medido hasta ahora.</span>
+           <span class="accion">Sigue completando las tablas; el diagnóstico aparece solo.</span></div>`
+      : `<div class="hallazgo"><span class="titulo">Todavía no hay lecturas.</span>
+           <span class="accion">Empieza por los rieles: +5 V, GND y VREF. Si algo de eso falla, lo demás miente.</span></div>`;
+  } else {
+    const orden = { critico: 0, aviso: 1 };
+    H.sort((x, y) => orden[x.clase] - orden[y.clase]);
+    elDiag.innerHTML = H.map((h) => `<div class="hallazgo ${h.clase}">
+        <span class="titulo">${h.titulo}</span>
+        <span class="accion">${h.accion}</span>
+        <span class="porque">${h.porque}</span>
+      </div>`).join("");
+  }
+
+  /* calculadora: precarga con lo medido */
+  [["c-sum", "U2-9"], ["c-eq", "U2-8"], ["c-g", "U3-3"], ["c-a", "U4-3"]].forEach(([id, clave]) => {
+    const inp = document.getElementById(id);
+    if (inp && !inp.dataset.tocado && val(clave) !== null) inp.value = val(clave);
+  });
+  calcular();
+
+  /* resumen */
+  const lineas = [`Banco E.5 — ${hechos}/${PUNTOS.length} puntos medidos, ${malos} fuera de rango.`, ""];
+  const malosL = PUNTOS.filter(fuera);
+  if (malosL.length) {
+    lineas.push("FUERA DE RANGO");
+    malosL.forEach((p) => lineas.push(
+      `  ${p.ref} (${p.net}): ${fmt(val(p.clave))} V — esperado ${fmt(p.exp)} ± ${fmt(p.tol)}`));
+    lineas.push("");
+  }
+  if (H.length) {
+    lineas.push("DIAGNOSTICO");
+    H.forEach((h) => lineas.push("  - " + h.titulo.replace(/<[^>]+>/g, "")));
+    lineas.push("");
+  }
+  const info = PUNTOS.filter((p) => !p.evaluar && val(p.clave) !== null);
+  if (info.length) {
+    lineas.push("INFORMATIVOS (salidas de detector, no se califican)");
+    info.forEach((p) => lineas.push(`  ${p.ref} (${p.net}): ${fmt(val(p.clave))} V`));
+  }
+  elResumen.value = lineas.join("\n");
+}
+
+/* =============================================================== calculadora */
+
+function calcular() {
+  const g = (id) => {
+    const v = parseFloat((document.getElementById(id).value || "").replace(",", "."));
+    return isFinite(v) ? v : null;
+  };
+  const out = document.getElementById("c-out");
+  const s = g("c-sum"), e = g("c-eq");
+  if (s === null || e === null) {
+    out.className = "calc-salida";
+    out.innerHTML = "<span>Mete al menos SUM_N y EQ_OUT.</span>";
+    return;
+  }
+  const gw = g("c-g") !== null ? g("c-g") : 1.65;
+  const aw = g("c-a") !== null ? g("c-a") : 1.65;
+  const m = 3 * s + 0.47 * s - gw - aw - 0.47 * e;
+  const malo = Math.abs(m - 1.65) > 0.2;
+  out.className = "calc-salida" + (malo ? " mal" : "");
+  out.innerHTML = `<span class="grande">M_INV ≈ ${fmt(m)} V</span>
+    <span>${malo
+      ? `Lejos de 1,65 V: la salida de U4C (pin 8, en la T3) es la que está empujando el sumador. Mídela y compara.`
+      : `Cerca de 1,65 V, así que M_INV no es el culpable. Revisa G_W, A_W y las resistencias R19–R22.`}</span>`;
+}
+["c-sum", "c-eq", "c-g", "c-a"].forEach((id) => {
+  const inp = document.getElementById(id);
+  inp.addEventListener("input", () => { inp.dataset.tocado = "1"; calcular(); });
+});
+
+/* ===================================================================== botones */
+
+document.getElementById("b-reset").addEventListener("click", () => {
+  datos = {};
+  guardar();
+  entradas.forEach((i) => { i.value = ""; });
+  ["c-sum", "c-eq", "c-g", "c-a"].forEach((id) => {
+    const inp = document.getElementById(id);
+    inp.value = ""; delete inp.dataset.tocado;
+  });
+  refrescar();
+});
+
+document.getElementById("b-copiar").addEventListener("click", () => {
+  const est = document.getElementById("copia-estado");
+  elResumen.removeAttribute("readonly");
+  elResumen.select();
+  const ok = (() => {
+    try { return document.execCommand("copy"); } catch (e) { return false; }
+  })();
+  elResumen.setAttribute("readonly", "");
+  if (navigator.clipboard && !ok) {
+    navigator.clipboard.writeText(elResumen.value)
+      .then(() => { est.textContent = "Copiado."; })
+      .catch(() => { est.textContent = "No se pudo copiar: selecciona el texto a mano."; });
+  } else {
+    est.textContent = ok ? "Copiado." : "No se pudo copiar: selecciona el texto a mano.";
+  }
+  setTimeout(() => { est.textContent = ""; }, 3000);
+});
+
+/* click en cualquier parte de la fila enfoca su campo */
+document.querySelectorAll(".fila").forEach((f) => {
+  f.addEventListener("click", (ev) => {
+    if (ev.target.tagName !== "INPUT") {
+      const inp = f.querySelector("input");
+      inp.focus(); inp.select();
+    }
+  });
+});
+
+refrescar();
+</script>

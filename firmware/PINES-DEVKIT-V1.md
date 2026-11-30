@@ -34,8 +34,9 @@ Respecto al de 38 pines **faltan GPIO0 y GPIO6–GPIO11**: GPIO0 queda solo en e
 | 23 | TFT_MOSI (VSPI) | libre | Sí |
 | 18 | TFT_SCK (VSPI) | libre | Sí |
 | 22 | TFT_BL | libre | Sí |
-| 5 | NeoPixel (tira WS2811) | igual | Sí |
-| 13 | Pulsador VISTA (SW1) | igual (sin efecto: la CYD tiene una sola vista) | Sí |
+| 5 | NeoPixel (tira WS2811) | **libre** (la tira pasó a GPIO15) | Sí |
+| 15 | — libre — | **NeoPixel (tira WS2811)** | Sí |
+| 13 | Pulsador VISTA (SW1) | igual (sin efecto: la CYD tiene una sola vista; en el montaje real SW1 no se cableó) | Sí |
 | 17 (TX2) | — libre — | UART2 TX → P1 RX (GPIO3) del CYD | Sí |
 | 16 (RX2) | — libre — | UART2 RX ← P1 TX (GPIO1) del CYD | Sí |
 
@@ -45,9 +46,17 @@ Notas:
   reservan para el enlace UART2 con la CYD, como pide la decisión del 2026-11-24.
 - Todas las entradas analógicas están en **ADC1** (35, 39, 36, 32, 34): siguen funcionando
   con el Wi-Fi activo y las cuatro de solo-entrada (34–39) se usan solo como entradas.
-- **GPIO5 es pin de arranque (strapping)**: fija el flanco de la SDIO al arrancar. Como
-  salida hacia la tira NeoPixel no da problema (igual que en E.3/E.4); solo hay que evitar
-  que la tira lo cargue a nivel bajo durante el reinicio.
+- **La tira NeoPixel pasó de GPIO5 a GPIO15 el 2026-11-30.** En el montaje perforado el
+  cable de `LED_DATA` quedó soldado a GPIO15 y se decidió conservarlo en vez de volver a
+  mover cableado; el firmware (`config.h`, variante `PLACA_E5CYD`) y el esquema maestro ya
+  lo reflejan. **GPIO5 queda libre en E.5**; en E.3/E.4 sigue siendo la salida de la tira,
+  porque esas son PCB ya fabricadas.
+- **GPIO15 es pin de arranque (strapping, MTDO)** y tiene pull-up interno. Con R32 (10 k
+  de `LED_DATA` a GND) el pin arranca en **bajo**, y eso hace que la ROM **suprima su
+  registro de arranque por U0TXD**. Es inofensivo: la placa arranca igual y el `Serial` del
+  sketch funciona con normalidad; solo se pierden los mensajes del cargador de la ROM.
+- **GPIO5 es pin de arranque (strapping)**: fija el flanco de la SDIO al arrancar. Era
+  irrelevante cuando manejaba la tira en E.3/E.4, y en E.5 ya no se usa.
 - **GPIO12 (strapping de MTDI)** no se usa: bien, porque alto en el arranque cambia la
   tensión del flash y la placa no arranca.
 - **GPIO0 no tiene pin en el encabezado** del 30 pines, pero el firmware no lo usa; el

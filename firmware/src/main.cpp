@@ -183,6 +183,29 @@ static bool espnow_listo = false;
 // La retrollamada de ESP-NOW corre en la tarea Wi-Fi: solo copia la trama cruda; loop()
 // la interpreta y aplica. El respaldo UART2 llega por el mismo loop().
 static enlace_cyd::Luces luces;  // estado vigente de la tira (arranca como el original)
+
+// Pico vigente de cada banda en mV, con caída suave, para el modo NIVELES de la tira.
+// Lo alimenta loop() con cada bloque nuevo; lo consume aplicar_luces().
+static float nivel_mv[enlace_cyd::BANDAS] = {0.0f, 0.0f, 0.0f};
+
+// Pico lento de cada banda, para el punto de retención que marca el máximo reciente.
+static float pico_mv[enlace_cyd::BANDAS] = {0.0f, 0.0f, 0.0f};
+static bool recorte_tira = false;
+static float destello[enlace_cyd::BANDAS] = {0.0f, 0.0f, 0.0f};  // golpe reciente, 0..1
+static float previo[enlace_cyd::BANDAS] = {0.0f, 0.0f, 0.0f};
+static float barras_tira[enlace_cyd::BARRAS];                    // espectro para el modo ESPECTRO
+
+// Nivel normalizado 0..1 de una banda. La escala es en dB respecto a la plena escala de
+// 0,8 V de pico (la misma del protocolo): -30 dB deja la barra vacía y 0 dB la llena. Con
+// escala lineal la música se quedaría casi siempre en el primer píxel.
+// Devuelve un valor CONTINUO, no un número de píxeles: así la barra puede moverse con
+// resolución de subpíxel y no salta en cuatro escalones.
+static constexpr int POR_BANDA = NEOPIXEL_CANTIDAD / enlace_cyd::BANDAS;
+static float nivel_norm(float mv) {
+  if (mv <= 1.0f) return 0.0f;
+  const float x = (20.0f * log10f(mv / 800.0f) + 30.0f) / 30.0f;
+  return x < 0.0f ? 0.0f : (x > 1.0f ? 1.0f : x);
+}
 static portMUX_TYPE candado_luces = portMUX_INITIALIZER_UNLOCKED;
 static char espnow_linea[ESP_NOW_MAX_DATA_LEN + 1];
 static volatile bool espnow_pendiente = false;
@@ -242,7 +265,20 @@ static bool recibir_luces() {
 
 // Vuelca el estado `luces` en la tira. Solo lo llama loop(): la tarea de adquisición no
 // toca la tira, igual que en el diseño original.
+// Patron de prueba: un color distinto en cada uno de los 12 segmentos (3 bandas x 4), para
+// comprobarlos uno a uno. Se enciende desde la web con /luces?test=1 y lo cancela cualquier
+// otro mando salvo el brillo, que sigue siendo util mientras se mira la tira.
+static bool prueba_tira = false;
+
 static void aplicar_luces() {
+  if (prueba_tira) {
+    leds.setBrightness(luces.brillo < 64 ? 64 : luces.brillo);  // que se distinga el tono
+    for (int i = 0; i < NEOPIXEL_CANTIDAD; ++i)
+      leds.setPixelColor(i, leds.gamma32(leds.ColorHSV(
+          (uint16_t)((uint32_t)i * 65536UL / NEOPIXEL_CANTIDAD), 255, 255)));
+    leds.show();
+    return;
+  }
   if (!luces.encendido) {
     leds.clear();
     leds.show();
@@ -261,15 +297,128 @@ static void aplicar_luces() {
         leds.setPixelColor(i, leds.gamma32(leds.ColorHSV(base + (uint16_t)(i * 65536L / NEOPIXEL_CANTIDAD))));
       break;
     }
-    default:
-      // NIVELES: los colores fijos por banda del comportamiento original (la tira todavía
-      // no sigue el audio; ese es el comportamiento que había antes del mando de luces)
+    case enlace_cyd::LUCES_ESPECTRO: {
+      // La tira entera como un espectro (2026-11-30): los BARRAS valores de la FFT se
+      // reparten entre los píxeles, el COLOR lo pone la frecuencia (el mismo degradado
+      // naranja -> verde -> azul de la gráfica web) y el BRILLO la magnitud en dB.
+      const int por_pixel = enlace_cyd::BARRAS / NEOPIXEL_CANTIDAD;
       for (int i = 0; i < NEOPIXEL_CANTIDAD; ++i) {
-        const uint32_t color[] = {leds.Color(255, 122, 61), leds.Color(61, 220, 132), leds.Color(51, 181, 255)};
-        leds.setPixelColor(i, color[i / 4]);
+        float db = -99.0f;                       // el máximo del tramo: responde mejor
+        for (int k = 0; k < por_pixel; ++k) {
+          const int j = i * por_pixel + k;
+          if (j < enlace_cyd::BARRAS && barras_tira[j] > db) db = barras_tira[j];
+        }
+        float v = (db + 60.0f) / 60.0f;          // -60 dB apagado, 0 dB a tope
+        v = v < 0.0f ? 0.0f : (v > 1.0f ? 1.0f : v);
+        v = 0.04f + 0.96f * v * v;               // al cuadrado: más contraste, nunca negro
+        const float t = NEOPIXEL_CANTIDAD > 1 ? (float)i / (NEOPIXEL_CANTIDAD - 1) : 0.0f;
+        static const float g0[3] = {255, 122, 61}, g1[3] = {61, 220, 132}, g2[3] = {51, 181, 255};
+        uint8_t c[3];
+        for (int q = 0; q < 3; ++q) {
+          const float a = t < 0.5f ? g0[q] : g1[q], bb = t < 0.5f ? g1[q] : g2[q];
+          const float k = t < 0.5f ? t * 2.0f : (t - 0.5f) * 2.0f;
+          c[q] = (uint8_t)((a + (bb - a) * k) * v + 0.5f);
+        }
+        leds.setPixelColor(i, leds.Color(c[0], c[1], c[2]));
       }
+      break;
+    }
+    default: {
+      // NIVELES: vúmetro por banda (2026-11-30). Con solo cuatro píxeles por banda, una
+      // barra de encendido/apagado salta en cuatro escalones y se ve muerta, así que:
+      //   - el píxel de la punta se enciende a BRILLO PARCIAL según la fracción que le
+      //     toca, de modo que la barra se desplaza de forma continua;
+      //   - el color va del tono de la banda abajo hacia blanco arriba, que lee como
+      //     intensidad y no como otra banda;
+      //   - un PUNTO DE PICO blanco tenue marca el máximo reciente y baja despacio;
+      //   - si hay recorte, la punta de las tres bandas se pone roja.
+      static const uint8_t base[enlace_cyd::BANDAS][3] = {
+          {255, 122, 61}, {61, 220, 132}, {51, 181, 255}};
+      for (int b = 0; b < enlace_cyd::BANDAS; ++b) {
+        const float barra = nivel_norm(nivel_mv[b]) * POR_BANDA;
+        const float barra_pico = nivel_norm(pico_mv[b]) * POR_BANDA;
+        const int j_pico = (int)barra_pico;
+        for (int j = 0; j < POR_BANDA; ++j) {
+          const int i = b * POR_BANDA + j;
+          if (i >= NEOPIXEL_CANTIDAD) break;
+          float f = barra - (float)j;            // relleno fraccionario de este píxel
+          f = f < 0.0f ? 0.0f : (f > 1.0f ? 1.0f : f);
+          const float k = POR_BANDA > 1 ? (float)j / (POR_BANDA - 1) : 0.0f;
+          uint8_t c[3];
+          for (int q = 0; q < 3; ++q) {
+            const float v = base[b][q] + (255.0f - base[b][q]) * k * 0.65f;
+            c[q] = (uint8_t)(v * f + 0.5f);
+          }
+          // brasa de fondo: los píxeles apagados nunca quedan negros del todo, así la
+          // tira siempre está viva en vez de parecer rota entre golpe y golpe
+          if (f < 0.04f)
+            for (int q = 0; q < 3; ++q) c[q] = (uint8_t)(base[b][q] * 0.05f);
+          // destello de ataque: un golpe fuerte blanquea la banda entera un instante
+          if (destello[b] > 0.01f)
+            for (int q = 0; q < 3; ++q)
+              c[q] = (uint8_t)(c[q] + (255 - c[q]) * destello[b] * 0.85f);
+          if (recorte_tira && j == POR_BANDA - 1) { c[0] = 255; c[1] = 0; c[2] = 0; }
+          else if (j == j_pico && barra_pico > barra + 0.2f) { c[0] = c[1] = c[2] = 80; }
+          leds.setPixelColor(i, leds.Color(c[0], c[1], c[2]));
+        }
+      }
+    }
   }
   leds.show();
+}
+
+// Difunde el estado vigente de las luces hacia la pantalla. Hace falta porque desde el
+// 2026-11-30 el mando también puede venir de la página web, y sin esto la vista LUCES de
+// la pantalla se quedaría mostrando su propio estado, ya obsoleto.
+static void difundir_luces() {
+  char linea[enlace_cyd::LINEA_MAX];
+  const int n = enlace_cyd::componer_luces(luces, linea, sizeof linea);
+  if (n <= 0) return;
+  if (espnow_listo && n - 1 <= ESP_NOW_MAX_DATA_LEN)
+    esp_now_send(DIFUSION, (const uint8_t*)linea, n - 1);  // sin el salto de línea
+  Serial2.write((const uint8_t*)linea, n);
+}
+
+// GET /luces                                   -> estado actual en JSON
+// GET /luces?on=1&modo=2&brillo=64&r=255&g=0&b=0 -> además lo aplica y lo difunde
+// Los parámetros son todos opcionales: solo se toca lo que venga en la consulta.
+static void responder_luces() {
+  const auto acotado = [](const String& s, long lo, long hi) {
+    const long v = s.toInt();
+    return (uint8_t)(v < lo ? lo : (v > hi ? hi : v));
+  };
+  bool cambio = false;
+  if (servidor.hasArg("test")) {
+    prueba_tira = servidor.arg("test").toInt() != 0;
+    cambio = true;
+  } else if (servidor.hasArg("on") || servidor.hasArg("modo") || servidor.hasArg("r") ||
+             servidor.hasArg("g") || servidor.hasArg("b")) {
+    prueba_tira = false;  // cualquier mando real cierra la prueba; el brillo no
+  }
+  if (servidor.hasArg("on")) {
+    luces.encendido = acotado(servidor.arg("on"), 0, 1) != 0;
+    cambio = true;
+  }
+  if (servidor.hasArg("modo")) {
+    luces.modo = acotado(servidor.arg("modo"), 0, enlace_cyd::LUCES_FIJO);
+    cambio = true;
+  }
+  if (servidor.hasArg("brillo")) { luces.brillo = acotado(servidor.arg("brillo"), 0, 255); cambio = true; }
+  if (servidor.hasArg("r"))      { luces.r = acotado(servidor.arg("r"), 0, 255); cambio = true; }
+  if (servidor.hasArg("g"))      { luces.g = acotado(servidor.arg("g"), 0, 255); cambio = true; }
+  if (servidor.hasArg("b"))      { luces.b = acotado(servidor.arg("b"), 0, 255); cambio = true; }
+
+  if (cambio) {
+    aplicar_luces();
+    difundir_luces();
+  }
+  String j = "{\"test\":";
+  j += prueba_tira ? "true" : "false";
+  j += ",\"on\":";
+  j += luces.encendido ? "true" : "false";
+  j += ",\"modo\":" + String(luces.modo) + ",\"brillo\":" + String(luces.brillo) +
+       ",\"r\":" + String(luces.r) + ",\"g\":" + String(luces.g) + ",\"b\":" + String(luces.b) + "}";
+  servidor.send(200, "application/json", j);
 }
 
 static void transmitir(const Medida& m) {
@@ -351,6 +500,11 @@ void setup() {
 #endif
   servidor.on("/", [] { servidor.send_P(200, "text/html", PAGINA_WEB); });
   servidor.on("/datos", responder_datos);
+#ifdef PLACA_E5CYD
+  // Mando de luces desde la web, en paralelo al táctil de la pantalla. En las variantes
+  // sin pantalla CYD la ruta no existe y la página esconde el panel al recibir el 404.
+  servidor.on("/luces", responder_luces);
+#endif
   servidor.begin();
   Serial.printf("Ecualizador %s. Wi-Fi \"%s\", http://%s\n", FW_VERSION, WIFI_SSID,
                 WiFi.softAPIP().toString().c_str());
@@ -364,12 +518,19 @@ void loop() {
 #ifdef PLACA_E5CYD
   // mando de luces de la pantalla: se atiende en cada vuelta (también cuando no hay
   // bloque nuevo); el ARCOIRIS se redibuja ~20 veces por segundo
-  static uint32_t t_luces = 0;
+  static uint32_t t_luces = 0, t_refresco = 0;
   const bool luces_nuevas = recibir_luces();
   const bool animar = luces.encendido && luces.modo == enlace_cyd::LUCES_ARCOIRIS &&
                       millis() - t_luces > 50;
-  if (luces_nuevas || animar) {
+  // Refresco lento (2026-11-30). Antes la tira solo recibía una trama en setup(), así que
+  // si se alimentaba DESPUÉS del ESP32 —el caso normal al depurar, y obligatorio con la
+  // tira de 12 V que lleva fuente aparte— se quedaba apagada para siempre. Una trama por
+  // segundo dura ~360 us: un 0,04 % del tiempo, sin efecto sobre los bloques de ADC, y de
+  // paso deja señal periódica que sondear en LED_DATA.
+  const bool refresco = millis() - t_refresco > 1000;
+  if (luces_nuevas || animar || refresco) {
     t_luces = millis();
+    t_refresco = millis();
     aplicar_luces();
   }
 #else
@@ -401,6 +562,26 @@ void loop() {
   // una trama por bloque nuevo hacia la pantalla CYD (niveles instantáneos; si el receptor
   // quiere retención de picos, la calcula él)
   transmitir(m);
+
+  // La tira sigue el audio en el modo NIVELES. El pico sube al instante y cae suave (~0,5 s
+  // hasta la décima parte, a los 19,5 bloques por segundo del DSP) para que la barra no
+  // parpadee. Se redibuja solo con cada bloque nuevo, no en cada vuelta del bucle.
+  for (int b = 0; b < enlace_cyd::BANDAS; ++b) {
+    const float v = m.banda_mv[b];
+    nivel_mv[b] = v > nivel_mv[b] ? v : nivel_mv[b] * 0.80f;  // barra: cae en ~0,5 s
+    pico_mv[b] = v > pico_mv[b] ? v : pico_mv[b] * 0.97f;     // punto de pico: ~1,5 s
+    // Destello de ataque: salto grande respecto al bloque anterior = golpe. Sube de
+    // inmediato y se apaga en unos tres bloques (~150 ms), que es lo que dura un acento.
+    const float n = nivel_norm(v);
+    if (n - previo[b] > 0.16f) destello[b] = 1.0f;
+    else destello[b] = destello[b] > 0.34f ? destello[b] - 0.34f : 0.0f;
+    previo[b] = n;
+  }
+  for (int j = 0; j < enlace_cyd::BARRAS; ++j) barras_tira[j] = m.esp.barras_db[j];
+  recorte_tira = m.esp.recorte;
+  if (!prueba_tira && luces.encendido &&
+      (luces.modo == enlace_cyd::LUCES_NIVELES || luces.modo == enlace_cyd::LUCES_ESPECTRO))
+    aplicar_luces();
 #else
   const uint32_t ahora = millis();
   const float dt = (ahora - t_ant) / 1000.0f;

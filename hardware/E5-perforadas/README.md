@@ -8,6 +8,13 @@ Esta variante conserva el circuito eléctrico D.3/E.4, pero lo divide para monta
 - `proyecto/ecualizador-perforadas.kicad_sch`: esquema maestro editable con las referencias originales.
 - `conexiones-entre-tarjetas.csv`: pinout único de los arneses.
 - `lista-por-tarjeta.csv`: asignación de componentes a cada tarjeta.
+- `hoja-de-banco-valores.html`: hoja de banco **interactiva**. Se abre en el navegador junto al montaje y se
+  escriben las lecturas del multímetro en sus 83 puntos (pata por pata de los cuatro LM324, rieles, arneses y
+  salida de audio); marca lo que está fuera de tolerancia y diagnostica en vivo: alimentación mala, nodos
+  globales partidos —incluye arneses abiertos—, salidas saturadas con el dedo puesto en su propia entrada +,
+  entradas al aire sostenidas por el multímetro y el despeje de qué entrada está empujando el sumador.
+  Guarda las lecturas en el navegador y genera un resumen en texto plano. Incluye además los valores de la
+  prueba con señal (DDS) y las firmas de falla observadas durante el montaje.
 - `BOM-precision.md` y `BOM-precision.csv`: lista de compra completa: pasivos de precisión, integrados, conectores, módulos, cables y material mecánico.
 - `COMPRAS-COLOMBIA.md`: enlaces de compra colombianos, cantidades con repuestos y advertencias de compatibilidad.
 - `LISTA-POR-TIENDA.md`: lista operativa con casillas, agrupada por proveedor para reducir pedidos y fletes.

@@ -132,6 +132,7 @@ inline bool parsear(const char* linea, Trama& t) {
 constexpr int LUCES_NIVELES = 0;
 constexpr int LUCES_ARCOIRIS = 1;
 constexpr int LUCES_FIJO = 2;
+constexpr int LUCES_ESPECTRO = 3;  // la tira entera como espectro (2026-11-30)
 
 struct Luces {
   bool encendido = true;
@@ -173,7 +174,7 @@ inline bool parsear_luces(const char* linea, Luces& l) {
   if (p != ast) return false;
   l.encendido = campo[0] != 0;
   l.brillo = (uint8_t)campo[1];
-  l.modo = (uint8_t)(campo[2] > LUCES_FIJO ? LUCES_NIVELES : campo[2]);
+  l.modo = (uint8_t)(campo[2] > LUCES_ESPECTRO ? LUCES_NIVELES : campo[2]);
   l.r = (uint8_t)campo[3]; l.g = (uint8_t)campo[4]; l.b = (uint8_t)campo[5];
   return true;
 }

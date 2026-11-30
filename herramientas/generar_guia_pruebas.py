@@ -502,7 +502,7 @@ T3_FAIL = ("Diodo invertido o abierto: el detector no sube con la señal. Sin "
 T4_COLS = [
     ["- El maestro ya dibuja el DevKit V1 de 30 pines (en mano) con el "
      "mapa e5cyd del firmware: VREF 35, ADC_G 39, ADC_M 36, ADC_A 32, "
-     "ADC_FFT 34, LED 5, BTN 13. Verificarlo contra la placa real "
+     "ADC_FFT 34, LED 15, BTN 13. Verificarlo contra la placa real "
      "antes de perforar y soldar T4 (faltan sus medidas con calibre).",
      "- Zócalos del ESP32 y DIP-20 (U6) orientados; C26 (1000 uF) con "
      "polaridad correcta junto a J5.",

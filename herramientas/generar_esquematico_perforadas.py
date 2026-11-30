@@ -41,9 +41,11 @@ g.cto.IZQ[:] = ["EN", "VP/IO36", "VN/IO39", "IO34", "IO35", "IO32", "IO33", "IO2
                 "IO26", "IO27", "IO14", "IO12", "IO13", "GND", "VIN"]
 g.cto.DER[:] = ["3V3", "GND", "IO15", "IO2", "IO4", "RX2/IO16", "TX2/IO17", "IO5",
                 "IO18", "IO19", "IO21", "RXD0/IO3", "TXD0/IO1", "IO22", "IO23"]
+# LED_DATA sale por IO15, no por IO5: en el montaje perforado el cable quedó soldado ahí
+# (2026-11-30) y se conservó para no volver a mover cableado. IO5 queda libre en E.5.
 REDES_E5 = {"3V3": "+3V3", "VIN": "+5V", "IO35": "VREF", "VN/IO39": "ADC_G",
             "VP/IO36": "ADC_M", "IO32": "ADC_A", "IO34": "ADC_FFT", "IO13": "BTN",
-            "IO5": "LED_DATA", "TX2/IO17": "CYD_TX", "RX2/IO16": "CYD_RX"}
+            "IO15": "LED_DATA", "TX2/IO17": "CYD_TX", "RX2/IO16": "CYD_RX"}
 u5 = next(p for p in g.cto.PIEZAS if p["ref"] == "U5")
 u5.update(
     valor="ESP32 DevKit V1 (30P)",
